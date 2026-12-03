@@ -1,0 +1,26 @@
+[package]
+name = "puh-username-finder"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.74"
+description = "Generate, rank and check short puh.gg usernames with browser-assisted autofill"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/zomop/as"
+keywords = ["username", "puh", "playwright", "cli", "automation"]
+categories = ["command-line-utilities"]
+publish = false
+
+[lib]
+name = "puh_username_finder"
+path = "src/lib.rs"
+
+[[bin]]
+name = "puh-username-finder"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
