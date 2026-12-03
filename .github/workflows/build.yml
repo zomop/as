@@ -21,7 +21,7 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # The GitHub-hosted runners ship rustup; this pins the job to stable
       # and makes sure rustfmt and clippy are present.
@@ -48,7 +48,7 @@ jobs:
         run: cargo build --release --locked
 
       - name: Upload the executable
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: puh-username-finder-${{ matrix.os }}
           path: |
@@ -61,7 +61,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install the stable Rust toolchain
         run: |
@@ -69,7 +69,7 @@ jobs:
           rustup default stable
 
       - name: Install Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
