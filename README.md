@@ -180,6 +180,15 @@ The automation is built to stay inside normal, visible use:
 The script never clicks the form's submit button and never types into any
 other field.
 
+The sidecar reports a message with `error: true` when it is announced with
+`role="alert"`, or when its class or `data-testid` mentions an error. A
+success message on a page that uses `role="alert"` for every announcement is
+therefore reported with `error: true` as well. This does not change the
+result: "available" wording is only downgraded to `UNKNOWN` when the field is
+marked `aria-invalid` or the continue button is disabled. The flag is only
+used to decide whether wording that states a rule (for example "3 to 24
+characters") is a rejection.
+
 ## Data files
 
 Everything lives in `data/` (created on first run, never committed):
@@ -270,8 +279,12 @@ shows. It never contacts puh.gg.
 
 ### What has been verified, and what has not
 
-- `cargo fmt --check`, `cargo check`, `cargo clippy`, `cargo test` and
-  `cargo build --release` pass on Linux x86_64.
+- On Linux x86_64, `cargo fmt --check`, `cargo check --all-targets`,
+  `cargo clippy --all-targets -- -D warnings`, `cargo test` and
+  `cargo build --release` all pass.
+- The `build` workflow has passed on `ubuntu-latest` and `windows-latest`
+  (format, check, lint, test, release build) and its browser job has passed
+  on `ubuntu-latest`.
 - The browser automation passes end to end against the local test page:
   it finds the field, types each candidate, reads the feedback and returns
   `AVAILABLE`, `TAKEN`, `INVALID` and `UNKNOWN` exactly as the page dictates;
@@ -281,9 +294,13 @@ shows. It never contacts puh.gg.
   page's markup has not been inspected. The sidecar therefore looks for the
   field and the feedback in several ways. If the live page does not show
   inline feedback that the tool can read, results are `UNKNOWN` – it never
-  guesses.
-- The Windows executable is built by the `build` workflow on
-  `windows-latest`.
+  guesses. No availability result in this repository comes from puh.gg.
+- The Windows executable has been compiled on `windows-latest` but has not
+  been run here, and `setup.bat` and `run.bat` have not been executed on
+  Windows.
+- The `run` workflow has not been dispatched (GitHub only starts manual
+  workflows that exist on the default branch). The commands it runs were
+  run by hand with the release executable and behave as described.
 
 ## Project layout
 
