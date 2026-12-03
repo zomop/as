@@ -1,0 +1,22 @@
+# Rust build output
+/target/
+
+# Playwright package installed by `setup.bat` / `npm install`
+node_modules/
+
+# Downloaded release executables
+/dist/
+
+# Generated results (recreated on first run, never versioned)
+/data/*
+!/data/.gitkeep
+
+# Temporary files
+*.tmp
+*.db-journal
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

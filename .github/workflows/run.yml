@@ -1,0 +1,103 @@
+name: run
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Number of candidates to generate and rank
+        required: false
+        default: '500'
+        type: string
+      min_len:
+        description: Shortest candidate (1-4)
+        required: false
+        default: '1'
+        type: string
+      max_len:
+        description: Longest candidate (1-4)
+        required: false
+        default: '4'
+        type: string
+      categories:
+        description: Categories to generate, comma separated (blank = all)
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  run:
+    name: generate, rank, test and export
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install the stable Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustc --version
+
+      - name: Check the inputs
+        run: |
+          if ! [[ "${{ inputs.limit }}" =~ ^[0-9]+$ ]] || [ "${{ inputs.limit }}" -lt 1 ]; then
+            echo "::error::limit must be a positive whole number, got '${{ inputs.limit }}'"
+            exit 1
+          fi
+          if ! [[ "${{ inputs.min_len }}" =~ ^[1-4]$ ]] || ! [[ "${{ inputs.max_len }}" =~ ^[1-4]$ ]]; then
+            echo "::error::min_len and max_len must each be 1, 2, 3 or 4"
+            exit 1
+          fi
+          if [ "${{ inputs.min_len }}" -gt "${{ inputs.max_len }}" ]; then
+            echo "::error::min_len must not be larger than max_len"
+            exit 1
+          fi
+
+      - name: Test
+        run: cargo test --locked
+
+      - name: Build the release executable
+        run: cargo build --release --locked
+
+      - name: Generate candidates
+        run: |
+          ./target/release/puh-username-finder generate \
+            --limit "${{ inputs.limit }}" \
+            --min-len "${{ inputs.min_len }}" \
+            --max-len "${{ inputs.max_len }}" \
+            ${{ inputs.categories && format('--categories "{0}"', inputs.categories) || '' }}
+
+      - name: Rank candidates
+        run: ./target/release/puh-username-finder rank --limit 50
+
+      - name: Export results
+        run: ./target/release/puh-username-finder export
+
+      - name: Write the job summary
+        run: |
+          {
+            echo "### Browser checks"
+            echo
+            echo "This workflow does not run the browser automation, so no username was checked for availability. Run \`run.bat\` (or the executable) on a machine with a browser to fill the result lists."
+            echo
+            ./target/release/puh-username-finder summary
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the data files
+        uses: actions/upload-artifact@v4
+        with:
+          name: puh-username-finder-data
+          path: |
+            data/candidates.txt
+            data/available.txt
+            data/taken.txt
+            data/invalid.txt
+            data/unknown.txt
+            data/results.csv
+          if-no-files-found: error

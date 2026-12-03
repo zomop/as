@@ -1,0 +1,17 @@
+{
+  "name": "puh-username-finder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser sidecar for puh-username-finder: drives the signup page with Playwright",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "playwright install chromium",
+    "check": "node --check scripts/puh_checker.cjs"
+  },
+  "dependencies": {
+    "playwright": "1.65.2"
+  }
+}
