@@ -13,7 +13,8 @@ Semua script bekerja dengan **GitHub REST API** langsung. Versi ringan tidak but
 | [`auto-pr-lite.sh`](auto-pr-lite.sh) | PR otomatis super ringan untuk **Termux/Android** | `bash`, `curl` |
 | [`auto-pr.js`](auto-pr.js) | Mesin PR otomatis (dipakai `auto-pr-runner.js`) | Node.js 18+ |
 | [`auto-pr-runner.js`](auto-pr-runner.js) | Jalankan mesin di atas sekali + lapor progress ke bot Zomai | Node.js 18+ |
-| [`.github/workflows/auto-pr.yml`](.github/workflows/auto-pr.yml) | **Loop otomatis** tiap 30 menit (tanpa dijalanin manual) | GitHub Actions |
+| [`.github/workflows/auto-pr.yml`](.github/workflows/auto-pr.yml) | **Loop 24/7 nonstop** (shift 5j45m + self-dispatch) | GitHub Actions |
+| [`.github/workflows/auto-pr-watchdog.yml`](.github/workflows/auto-pr-watchdog.yml) | Nyalakan lagi loop kalau mati (cek tiap 15 menit) | GitHub Actions |
 | [`auto-pr.sh`](auto-pr.sh) | Versi lama berbasis `git` + `gh` | `git`, `gh` |
 | [`merge-all-prs.go`](merge-all-prs.go) | Merge semua PR terbuka di semua repo milikmu | Go, `gh` |
 | [`ecosystem.config.js`](ecosystem.config.js) | Contoh config **PM2** untuk bot + auto-PR | Node.js, PM2 |
@@ -82,7 +83,7 @@ tidak ada proses 24/7 untuk naruh loop. Karena itu loop-nya jalan di **GitHub Ac
 repo ini** dan melapor ke bot lewat HTTPS:
 
 ```
-GitHub Actions (tiap 30 menit)          bot Zomai (Vercel)
+GitHub Actions (24/7, shift 5j45m)      bot Zomai (Vercel)
 auto-pr.yml  → auto-pr-runner.js  ───▶  /api/auto-pr-status
                  └─ auto-pr.js              └─ EDIT 1 pesan #staff-log
                     (PR + merge di zomop/as)     + video player YouTube
@@ -93,10 +94,15 @@ Kalau mau menjalankan sekarang juga: **Actions → "Auto PR — Zomai" → Run w
 
 Yang dikerjakan oleh workflow itu (`.github/workflows/auto-pr.yml`):
 
-1. `node auto-pr-runner.js` — jalankan `auto-pr.js` sebanyak `AUTO_PR_COUNT` (2) iterasi.
-2. Tiap iterasi: buat PR baru di repo ini, lalu langsung merge.
+1. `node auto-pr-runner.js` — jalankan `auto-pr.js` **nonstop** (`AUTO_PR_COUNT=0`).
+2. Tiap iterasi: buat PR baru di repo ini, lalu langsung merge, lalu hapus branch-nya.
 3. Setiap progress di-POST ke `https://zomai-bot-andre-dev4.vercel.app/api/auto-pr-status`
    → bot meng-edit **satu** pesan di `#staff-log` (`1576119707575259216`).
+
+Biar beneran 24/7, job-nya jalan maksimal **5 jam 45 menit** (batas GitHub Actions),
+lalu di akhir job dia **men-trigger dirinya sendiri** — run baru langsung antre dan
+nyambung begitu job lama selesai. `auto-pr-watchdog.yml` ngecek tiap 15 menit:
+kalau chain-nya putus, dia nyalakan lagi. Jadi nggak ada jeda lebih dari ±15 menit.
 
 Sisi bot-nya dipasang lewat satu script (sudah dijalankan, tinggal ulangi kalau ada perubahan):
 
