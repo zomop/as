@@ -171,6 +171,14 @@ async function api(method, apiPath, body, retry = 0) {
 }
 
 // ---------- log file ----------
+function brief(data) {
+  try {
+    return JSON.stringify(data || {}).slice(0, 200);
+  } catch {
+    return String(data).slice(0, 200);
+  }
+}
+
 function nextNumber(content) {
   const matches = content.match(/^- Update #(\d+)/gm) || [];
   return matches.length + 1;
@@ -193,7 +201,7 @@ async function runOne(iteration) {
   // 1) SHA main terbaru (cache dari merge sebelumnya)
   if (!mainSha) {
     const r = await api('GET', `/repos/${cfg.repo}/git/ref/heads/${cfg.base}`);
-    if (!r.ok) throw new Error(`ambil ${cfg.base} gagal (HTTP ${r.status})`);
+    if (!r.ok) throw new Error(`ambil ${cfg.base} gagal (HTTP ${r.status}): ${brief(r.data)}`);
     mainSha = r.data.object.sha;
   }
 
@@ -263,7 +271,7 @@ async function runOne(iteration) {
     if (blob) body2.sha = blob;
     p = await api('PUT', `/repos/${cfg.repo}/contents/${encodeURIComponent(cfg.file)}`, body2);
   }
-  if (!p.ok) throw new Error(`commit gagal (HTTP ${p.status})`);
+  if (!p.ok) throw new Error(`commit gagal (HTTP ${p.status}): ${brief(p.data)}`);
   cache = { ok: true, blob: p.data.content?.sha || '', content };
 
   // 5) buat PR
@@ -273,13 +281,14 @@ async function runOne(iteration) {
     head: branch,
     base: cfg.base,
   });
-  if (!pr.ok) throw new Error(`buat PR gagal (HTTP ${pr.status})`);
+  if (!pr.ok) throw new Error(`buat PR gagal (HTTP ${pr.status}): ${brief(pr.data)}`);
   const prNumber = pr.data.number;
   const prUrl = pr.data.html_url || `https://github.com/${cfg.repo}/pull/${prNumber}`;
   progress('pr', { prNumber, prUrl, number, title: pr.data.title });
 
   // 6) merge + auto solve konflik (maks 3x)
   let merged = false;
+  let mergeErr = '';
   for (let attempt = 1; attempt <= 3; attempt++) {
     const m = await api('PUT', `/repos/${cfg.repo}/pulls/${prNumber}/merge`, {
       merge_method: cfg.mergeMethod,
@@ -290,6 +299,7 @@ async function runOne(iteration) {
       break;
     }
 
+    mergeErr = `HTTP ${m.status}: ${brief(m.data)}`;
     log(`merge belum berhasil (HTTP ${m.status}) — selesaikan konflik...`);
     const ref = await api('GET', `/repos/${cfg.repo}/git/ref/heads/${cfg.base}`);
     if (ref.ok) {
@@ -325,7 +335,7 @@ async function runOne(iteration) {
   // 7) hapus branch (fire and forget)
   api('DELETE', `/repos/${cfg.repo}/git/refs/heads/${branch}`).catch(() => {});
 
-  if (!merged) throw new Error(`merge gagal (PR #${prNumber})`);
+  if (!merged) throw new Error(`merge gagal (PR #${prNumber}): ${mergeErr || 'unknown'}`);
   return { prNumber, prUrl };
 }
 
