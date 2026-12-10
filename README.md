@@ -15,6 +15,7 @@ Semua script bekerja dengan **GitHub REST API** langsung. Versi ringan tidak but
 | [`auto-pr.sh`](auto-pr.sh) | Versi lama berbasis `git` + `gh` | `git`, `gh` |
 | [`merge-all-prs.go`](merge-all-prs.go) | Merge semua PR terbuka di semua repo milikmu | Go, `gh` |
 | [`ecosystem.config.js`](ecosystem.config.js) | Contoh config **PM2** untuk bot + auto-PR | Node.js, PM2 |
+| [`zomai/`](zomai/) | Paket integrasi ke bot **zomop/Zomai**: runner + staff log 1 pesan + script deploy | Node.js 18+ |
 
 ---
 
@@ -74,29 +75,18 @@ UI-nya ada gradient, spinner animasi, progress bar, statistik live, dan info kuo
 
 ## 🤖 Tanam di Discord bot (contoh: `zomop/Zomai`)
 
-Repo bot `zomop/Zomai` pakai **Node.js 20 + CommonJS**, jadi bisa langsung pakai `auto-pr.js` tanpa mengubah Dockerfile.
-
-### 1. Salin file ke repo bot
+Paket lengkapnya ada di folder [`zomai/`](zomai/) — tinggal jalankan satu script:
 
 ```bash
-# di dalam repo bot
-mkdir -p src/utils
-curl -L -o src/utils/auto-pr.js \
-  https://raw.githubusercontent.com/zomop/as/main/auto-pr.js
+./zomai/deploy-to-zomai.sh
 ```
 
-### 2. Nyalakan dari `src/index.js`
+Script itu akan:
+- clone `zomop/Zomai`,
+- salin `auto-pr.js`, `auto-pr-staff-log.js`, dan `auto-pr-ready.js`,
+- commit, push, dan buka PR.
 
-Tambahkan di bagian bawah file (setelah bot siap):
-
-```js
-// auto-pr 24/7
-if (process.env.AUTO_PR_ENABLED === 'true') {
-  require('./utils/auto-pr').startAutoPr();
-}
-```
-
-### 3. Set environment variable di Railway/Render
+Setelah itu isi environment variable di Railway/Render:
 
 ```
 AUTO_PR_ENABLED=true
@@ -104,12 +94,46 @@ GH_TOKEN=github_pat_xxx
 AUTO_PR_REPO=zomop/as
 AUTO_PR_RATE_PERCENT=50
 AUTO_PR_MAX_PER_HOUR=30
+STAFF_LOG_CHANNEL_ID=...      # opsional kalau nama channel bukan staff-log
+STAFF_LOG_MESSAGE_ID=...      # opsional, supaya tetap 1 pesan setelah restart
 ```
 
-Selesai. Auto-PR jalan **di proses yang sama dengan bot** — kalau bot restart, auto-PR ikut restart. Tidak perlu `bash`, `curl`, atau perubahan Dockerfile.
+**PR dibuat di `zomop/as`, bukan di repo bot.** Zomai cuma jalanin script-nya.
 
-> Untuk repo yang pakai `"type": "module"` (ESM), ubah import-nya:
-> `import { startAutoPr } from './utils/auto-pr.js'` — atau simpan sebagai `auto-pr.cjs`.
+Panduan lengkap (kredensial, staff log, webhook, troubleshooting): [`zomai/README.md`](zomai/README.md).
+
+### Cara manual (kalau nggak mau pakai script deploy)
+
+1. Salin `auto-pr.js` → `src/utils/auto-pr.js`, `auto-pr-staff-log.js` → `src/utils/auto-pr-staff-log.js`, dan `auto-pr-ready.js` → `src/events/auto-pr-ready.js`.
+2. Tidak perlu ubah `src/index.js` — file event `auto-pr-ready.js` otomatis ke-load dan nyalakan auto-PR kalau `AUTO_PR_ENABLED=true`.
+3. Set env var di atas.
+
+> Untuk repo ESM (`"type": "module"`), simpan sebagai `.cjs` atau sesuaikan import-nya.
+
+### 📨 Staff log: 1 pesan yang di-edit
+
+Bot kirim **1 pesan** di channel `staff-log`, lalu **meng-edit** pesan itu tiap progress — bukan spam pesan baru. Isinya: repo, PR terakhir (bisa diklik), merged, gagal, kuota GitHub, uptime, kecepatan, interval, dan link video YouTube (muncul video player + tombol ▶️ Video).
+
+- Channel: `STAFF_LOG_CHANNEL_ID`, atau buat channel bernama `staff-log` / `stafflog` / `staff_log` / `log-staff` / `staff-logs`.
+- Supaya tetap 1 pesan setelah restart: set `STAFF_LOG_MESSAGE_ID` (ID-nya muncul di log bot saat pesan pertama dikirim).
+
+### 🔑 Kredensial: pakai akun mana?
+
+Ada 2 token berbeda:
+
+| Token | Untuk | Keterangan |
+|---|---|---|
+| `DISCORD_TOKEN` | Login bot Discord | Sudah ada di Zomai |
+| `GH_TOKEN` | Bikin PR di `zomop/as` | Harus diisi |
+
+- **Akun utama (`zomop`)**: bikin fine-grained PAT dengan akses ke `zomop/as` → PR tercatat sebagai `zomop`.
+- **Akun kedua**: akun itu harus punya akses tulis ke `zomop/as` (invite sebagai collaborator), dan token dibuat dari akun kedua → PR tercatat sebagai akun kedua.
+
+Ganti akun nanti **gampang**: ganti `GH_TOKEN` di env, restart. Tanpa ubah kode.
+
+Permission token yang disarankan: **fine-grained PAT** → repository `zomop/as` only → `Contents: Read & write`, `Pull requests: Read & write`, `Metadata: Read-only`.
+
+> ⚠️ Jangan pernah commit token ke repo. Pakai environment variable.
 
 ### Alternatif: jalankan sebagai proses terpisah (PM2)
 

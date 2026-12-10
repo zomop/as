@@ -60,7 +60,6 @@ const cfg = {
   count: num(process.env.AUTO_PR_COUNT, 0), // 0 = tanpa batas
   dryRun: process.env.AUTO_PR_DRY_RUN === 'true',
   mergeMethod: process.env.AUTO_PR_MERGE_METHOD || 'merge',
-  enabled: process.env.AUTO_PR_ENABLED === 'true',
 };
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -75,6 +74,17 @@ let stats = { merged: 0, failed: 0, started: Date.now() };
 let hourStart = Date.now();
 let hourCount = 0;
 let running = false;
+let onProgress = null;
+
+function progress(type, data = {}) {
+  if (typeof onProgress === 'function') {
+    try {
+      onProgress({ type, ...data, at: Date.now() });
+    } catch {
+      // error UI tidak boleh mematikan auto-pr
+    }
+  }
+}
 
 // ---------- rate limit ----------
 function parseRateHeaders(headers) {
@@ -97,6 +107,12 @@ async function throttle() {
     if (rl.remaining <= threshold) {
       const waitSec = Math.max(5, Math.ceil(rl.reset - Date.now() / 1000) + 5);
       log(`⏳ kuota ${rl.remaining}/${rl.limit} ≤ ${cfg.ratePercent}% — tunggu ${waitSec}s`);
+      progress('rate', {
+        limit: rl.limit,
+        remaining: rl.remaining,
+        percent: rl.limit ? Math.round(((rl.limit - rl.remaining) * 100) / rl.limit) : 0,
+        waitSec,
+      });
       await sleep(waitSec * 1000);
       rl.remaining = rl.limit; // anggap kuota sudah reset
     }
@@ -135,6 +151,12 @@ async function api(method, apiPath, body, retry = 0) {
   if (isRateLimited(res, text) && retry < 3) {
     const wait = waitAfter(res);
     log(`⚠ rate limit (HTTP ${res.status}) — tunggu ${wait}s`);
+    progress('rate', {
+      limit: rl.limit,
+      remaining: rl.remaining,
+      percent: rl.limit ? Math.round(((rl.limit - rl.remaining) * 100) / rl.limit) : 0,
+      waitSec: wait,
+    });
     await sleep(wait * 1000);
     return api(method, apiPath, body, retry + 1);
   }
@@ -198,7 +220,7 @@ async function runOne(iteration) {
   if (cfg.dryRun) {
     log(`DRY-RUN #${iteration}: ${content.trim().split('\n').pop()}`);
     cache = { ok: true, blob: '', content }; // simulasi supaya nomor urut lanjut
-    return 0;
+    return null;
   }
 
   // 3) buat branch dari main terbaru
@@ -253,6 +275,8 @@ async function runOne(iteration) {
   });
   if (!pr.ok) throw new Error(`buat PR gagal (HTTP ${pr.status})`);
   const prNumber = pr.data.number;
+  const prUrl = pr.data.html_url || `https://github.com/${cfg.repo}/pull/${prNumber}`;
+  progress('pr', { prNumber, prUrl, number, title: pr.data.title });
 
   // 6) merge + auto solve konflik (maks 3x)
   let merged = false;
@@ -302,7 +326,7 @@ async function runOne(iteration) {
   api('DELETE', `/repos/${cfg.repo}/git/refs/heads/${branch}`).catch(() => {});
 
   if (!merged) throw new Error(`merge gagal (PR #${prNumber})`);
-  return prNumber;
+  return { prNumber, prUrl };
 }
 
 // ---------- batas PR per jam ----------
@@ -316,6 +340,7 @@ async function enforceMaxPerHour() {
   if (hourCount >= cfg.maxPerHour) {
     const waitSec = Math.ceil((3600000 - (now - hourStart)) / 1000) + 1;
     log(`⏳ batas ${cfg.maxPerHour} PR/jam tercapai — tunggu ${waitSec}s`);
+    progress('sleep', { seconds: waitSec, maxPerHour: cfg.maxPerHour });
     await sleep(waitSec * 1000);
     hourStart = Date.now();
     hourCount = 0;
@@ -323,17 +348,23 @@ async function enforceMaxPerHour() {
 }
 
 // ---------- loop utama ----------
-async function startAutoPr() {
+async function startAutoPr(options = {}) {
   if (running) return;
   if (!cfg.token) {
     log('GH_TOKEN / GITHUB_TOKEN kosong — auto-pr tidak jalan');
     return;
   }
+  onProgress = typeof options.onProgress === 'function' ? options.onProgress : null;
   running = true;
   log(
     `⚡ mulai: ${cfg.repo} · ${cfg.ratePercent}% kuota · ` +
       `${cfg.maxPerHour || '∞'} PR/jam · dry-run=${cfg.dryRun}`
   );
+  progress('start', {
+    repo: cfg.repo,
+    ratePercent: cfg.ratePercent,
+    maxPerHour: cfg.maxPerHour,
+  });
 
   let i = 0;
   try {
@@ -341,16 +372,33 @@ async function startAutoPr() {
       i++;
       if (cfg.count > 0 && i > cfg.count) break;
 
+      progress('iteration', {
+        iteration: i,
+        merged: stats.merged,
+        failed: stats.failed,
+      });
       await enforceMaxPerHour();
       try {
-        const prNumber = await runOne(i);
-        if (prNumber) {
+        const result = await runOne(i);
+        if (result) {
           stats.merged++;
           hourCount++;
-          log(`✓ PR #${prNumber} merged (${stats.merged} total)`);
+          progress('merged', {
+            prNumber: result.prNumber,
+            prUrl: result.prUrl,
+            merged: stats.merged,
+            failed: stats.failed,
+          });
+          log(`✓ PR #${result.prNumber} merged (${stats.merged} total)`);
         }
       } catch (error) {
         stats.failed++;
+        progress('failed', {
+          iteration: i,
+          error: error.message,
+          merged: stats.merged,
+          failed: stats.failed,
+        });
         log(`✗ iterasi ${i} gagal: ${error.message}`);
         await sleep(5000);
       }
@@ -358,6 +406,7 @@ async function startAutoPr() {
     }
   } finally {
     running = false;
+    progress('stop', { merged: stats.merged, failed: stats.failed });
     log(`selesai: ${stats.merged} merged, ${stats.failed} gagal`);
   }
 }
@@ -368,7 +417,9 @@ function stopAutoPr() {
 
 module.exports = { startAutoPr, stopAutoPr, cfg };
 
-if (require.main === module || cfg.enabled) {
+// Hanya jalan kalau dieksekusi langsung: `node auto-pr.js`.
+// Kalau di-require bot Discord, bot yang memanggil startAutoPr().
+if (require.main === module) {
   startAutoPr().catch((error) => {
     log(`fatal: ${error.message}`);
     process.exit(1);
