@@ -1,8 +1,53 @@
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr] merge belum berhasil (HTTP 405) — selesaikan konflik...
-[auto-pr] merge belum berhasil (HTTP 405) — selesaikan konflik...
-[auto-pr] ✗ iterasi 151 gagal: merge gagal (PR #238): HTTP 405: {"message":"Pull Request is not mergeable","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}
+[auto-pr] ✓ PR #400 merged (134 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr] ✓ PR #401 merged (135 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr] ✓ PR #402 merged (136 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr] ✓ PR #403 merged (137 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
@@ -14,14 +59,11 @@
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr] ✓ PR #404 merged (138 total)
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr] ✓ PR #239 merged (137 total)
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
+[auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
@@ -30,7 +72,24 @@
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr] ✓ PR #240 merged (138 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr] ✓ PR #405 merged (139 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr] ✓ PR #406 merged (140 total)
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
@@ -46,75 +105,12 @@
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr] ✓ PR #241 merged (139 total)
+[auto-pr] ✓ PR #407 merged (141 total)
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr] merge belum berhasil (HTTP 405) — selesaikan konflik...
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr] merge belum berhasil (HTTP 405) — selesaikan konflik...
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr] merge belum berhasil (HTTP 405) — selesaikan konflik...
-[auto-pr] ✗ iterasi 155 gagal: merge gagal (PR #242): HTTP 405: {"message":"Pull Request is not mergeable","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr] ✓ PR #243 merged (140 total)
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
-[auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr] ✓ PR #244 merged (141 total)
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr] ✓ PR #245 merged (142 total)
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
-[auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
@@ -125,44 +121,13 @@
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr] merge belum berhasil (HTTP 405) — selesaikan konflik...
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr] merge belum berhasil (HTTP 405) — selesaikan konflik...
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr] merge belum berhasil (HTTP 405) — selesaikan konflik...
-[auto-pr] merge belum berhasil (HTTP 405) — selesaikan konflik...
-[auto-pr] ✗ iterasi 159 gagal: merge gagal (PR #246): HTTP 405: {"message":"Pull Request is not mergeable","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}
+[auto-pr] ✗ iterasi 158 gagal: merge gagal (PR #408): HTTP 405: {"message":"Pull Request is not mergeable","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr] ✓ PR #247 merged (143 total)
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr] ✓ PR #248 merged (144 total)
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
-[auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
@@ -177,7 +142,7 @@
 [auto-pr] merge belum berhasil (HTTP 405) — selesaikan konflik...
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr] merge belum berhasil (HTTP 405) — selesaikan konflik...
-[auto-pr] ✗ iterasi 162 gagal: merge gagal (PR #249): HTTP 405: {"message":"Pull Request is not mergeable","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}
+[auto-pr] ✗ iterasi 159 gagal: merge gagal (PR #409): HTTP 405: {"message":"Pull Request is not mergeable","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
@@ -191,10 +156,45 @@
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
-[auto-pr] ✓ PR #250 merged (145 total)
-[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr] ✓ PR #410 merged (142 total)
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
+[auto-pr-runner] lapor ke Zomai: HTTP 502 {"ok":false,"error":"Discord 429 — code 30046 Maximum number of edits to messages older than 1 hour reached."}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr] merge belum berhasil (HTTP 405) — selesaikan konflik...
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr] merge belum berhasil (HTTP 405) — selesaikan konflik...
+[auto-pr] merge belum berhasil (HTTP 405) — selesaikan konflik...
+[auto-pr] ✗ iterasi 161 gagal: merge gagal (PR #411): HTTP 405: {"message":"Pull Request is not mergeable","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr] ✓ PR #412 merged (143 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
+[auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
 [auto-pr-runner] lapor ke Zomai: HTTP 200 {"ok":true,"action":"edited","messageId":"1580417834301784239","channelId":"1576119707575259216"}
