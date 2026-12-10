@@ -39,10 +39,11 @@ punya akses tulis ke repo itu → jalan tanpa perlu menyimpan token siapa pun.
 | `api/auto-pr-status.js` | `zomop/Zomai` | Endpoint Vercel: terima progress dari Actions, langsung edit pesan |
 | `src/events/auto-pr-ready.js` | `zomop/Zomai` | Saat `ClientReady`, kirim status "bot online" supaya pesan sudah ada |
 | `deploy-to-zomai.sh` | lokal | Salin 3 file di atas ke repo bot, buka PR, (opsional) merge |
+| `apply-remote.sh` | lokal / sesi lain | Sama, tapi file-nya diambil lewat GitHub API (tanpa clone `zomop/as`) |
 | `../auto-pr-runner.js` | `zomop/as` | Jalankan `auto-pr.js` sekali + lapor tiap progress ke bot |
 | `../.github/workflows/auto-pr.yml` | `zomop/as` | Cron 30 menit + tombol **Run workflow** |
 
-## 🚀 Deploy (sekali jalan, sudah dilakukan)
+## 🚀 Deploy ke Zomai
 
 ```bash
 MERGE=1 ./zomai/deploy-to-zomai.sh
@@ -57,6 +58,28 @@ Yang dilakukan script itu:
 
 Setelah merge, Vercel otomatis deploy produksi (project `zomai-bot`,
 branch `main`). Endpoint baru: `https://zomai-bot-andre-dev4.vercel.app/api/auto-pr-status`.
+
+### Kalau sesi kamu tidak punya akses tulis ke `zomop/Zomai`
+
+`apply-remote.sh` ambil ketiga file itu lewat **GitHub API** dari `zomop/as`,
+jadi tidak perlu clone repo `as` dulu:
+
+```bash
+bash apply-remote.sh          # buka PR + merge
+MERGE=0 bash apply-remote.sh  # buka PR saja
+```
+
+Cocok dipakai dari sesi Agent yang dibuka di repo `zomop/Zomai`, atau dari
+komputer yang cuma punya akses baca ke `zomop/as`.
+
+### Izin yang wajib dibuka sekali (repo `zomop/as`)
+
+**`zomop/as` → Settings → Actions → General → Workflow permissions** →
+centang **"Allow GitHub Actions to create and approve pull requests"** → Save.
+
+Tanpa itu loop-nya masih bisa bikin branch, tapi ditolak saat bikin PR:
+`GitHub Actions is not permitted to create or approve pull requests`.
+Setelah dicentang, run berikutnya otomatis jalan normal (tidak perlu ubah kode).
 
 Lalu isi **satu** env var di Vercel (sudah diisi saat setup):
 
