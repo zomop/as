@@ -61,10 +61,11 @@ jobs:
           set -o pipefail
           node auto-pr-runner.js 2>&1 | tee runner.log
 
-      # SEMENTARA — log run disimpen ke branch auto-pr-debug (branch ini cuma
-      # buat diagnosa; hapus lagi setelah loop-nya stabil).
+      # Log run disimpen ke branch auto-pr-debug (bisa dibaca lewat API/GitHub).
+      # Berguna kalau loop-nya gagal diam-diam (mis. izin PR belum dibuka).
       - name: Simpan log run
         if: always()
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: auto-pr-debug
