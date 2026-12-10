@@ -281,7 +281,11 @@ async function runOne(iteration) {
     head: branch,
     base: cfg.base,
   });
-  if (!pr.ok) throw new Error(`buat PR gagal (HTTP ${pr.status}): ${brief(pr.data)}`);
+  if (!pr.ok) {
+    // jangan nyimpan sampah: hapus branch yang gagal dijadikan PR
+    api('DELETE', `/repos/${cfg.repo}/git/refs/heads/${branch}`).catch(() => {});
+    throw new Error(`buat PR gagal (HTTP ${pr.status}): ${brief(pr.data)}`);
+  }
   const prNumber = pr.data.number;
   const prUrl = pr.data.html_url || `https://github.com/${cfg.repo}/pull/${prNumber}`;
   progress('pr', { prNumber, prUrl, number, title: pr.data.title });
