@@ -120,7 +120,7 @@ throttle() {
     fi
   fi
   # pakai maksimal RATE_PERCENT% dari kuota per jam
-  if [ -n "$RL_LIMIT" ] && [ -n "$RL_REMAINING" ]; then
+  if [ "$RATE_PERCENT" -gt 0 ] && [ -n "$RL_LIMIT" ] && [ -n "$RL_REMAINING" ]; then
     local threshold=$(( RL_LIMIT * (100 - RATE_PERCENT) / 100 ))
     if [ "$RL_REMAINING" -le "$threshold" ]; then
       local wait=$(( RL_RESET - $(date +%s) + 5 ))
