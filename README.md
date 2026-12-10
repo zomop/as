@@ -11,11 +11,13 @@ Semua script bekerja dengan **GitHub REST API** langsung. Versi ringan tidak but
 | File | Untuk apa | Butuh |
 |---|---|---|
 | [`auto-pr-lite.sh`](auto-pr-lite.sh) | PR otomatis super ringan untuk **Termux/Android** | `bash`, `curl` |
-| [`auto-pr.js`](auto-pr.js) | PR otomatis untuk **Discord bot Node.js** (jalan 24/7) | Node.js 18+ |
+| [`auto-pr.js`](auto-pr.js) | Mesin PR otomatis (dipakai `auto-pr-runner.js`) | Node.js 18+ |
+| [`auto-pr-runner.js`](auto-pr-runner.js) | Jalankan mesin di atas sekali + lapor progress ke bot Zomai | Node.js 18+ |
+| [`.github/workflows/auto-pr.yml`](.github/workflows/auto-pr.yml) | **Loop otomatis** tiap 30 menit (tanpa dijalanin manual) | GitHub Actions |
 | [`auto-pr.sh`](auto-pr.sh) | Versi lama berbasis `git` + `gh` | `git`, `gh` |
 | [`merge-all-prs.go`](merge-all-prs.go) | Merge semua PR terbuka di semua repo milikmu | Go, `gh` |
 | [`ecosystem.config.js`](ecosystem.config.js) | Contoh config **PM2** untuk bot + auto-PR | Node.js, PM2 |
-| [`zomai/`](zomai/) | Paket integrasi ke bot **zomop/Zomai**: runner + staff log 1 pesan + script deploy | Node.js 18+ |
+| [`zomai/`](zomai/) | Paket integrasi ke bot **zomop/Zomai**: endpoint status + staff log 1 pesan + script deploy | Node.js 18+ |
 
 ---
 
@@ -73,68 +75,71 @@ UI-nya ada gradient, spinner animasi, progress bar, statistik live, dan info kuo
 
 ---
 
-## 🤖 Tanam di Discord bot (contoh: `zomop/Zomai`)
+## 🤖 Terhubung ke Discord bot `zomop/Zomai` (jalan otomatis)
 
-Paket lengkapnya ada di folder [`zomai/`](zomai/) — tinggal jalankan satu script:
+Bot Zomai adalah **Vercel serverless** (slash command via `/api/interactions`), jadi
+tidak ada proses 24/7 untuk naruh loop. Karena itu loop-nya jalan di **GitHub Actions
+repo ini** dan melapor ke bot lewat HTTPS:
+
+```
+GitHub Actions (tiap 30 menit)          bot Zomai (Vercel)
+auto-pr.yml  → auto-pr-runner.js  ───▶  /api/auto-pr-status
+                 └─ auto-pr.js              └─ EDIT 1 pesan #staff-log
+                    (PR + merge di zomop/as)     + video player YouTube
+```
+
+Semua sudah terpasang dan jalan sendiri — tidak ada yang perlu dijalankan manual.
+Kalau mau menjalankan sekarang juga: **Actions → "Auto PR — Zomai" → Run workflow**.
+
+Yang dikerjakan oleh workflow itu (`.github/workflows/auto-pr.yml`):
+
+1. `node auto-pr-runner.js` — jalankan `auto-pr.js` sebanyak `AUTO_PR_COUNT` (2) iterasi.
+2. Tiap iterasi: buat PR baru di repo ini, lalu langsung merge.
+3. Setiap progress di-POST ke `https://zomai-bot-andre-dev4.vercel.app/api/auto-pr-status`
+   → bot meng-edit **satu** pesan di `#staff-log` (`1576119707575259216`).
+
+Sisi bot-nya dipasang lewat satu script (sudah dijalankan, tinggal ulangi kalau ada perubahan):
 
 ```bash
-./zomai/deploy-to-zomai.sh
+MERGE=1 ./zomai/deploy-to-zomai.sh
 ```
 
-Script itu akan:
-- clone `zomop/Zomai`,
-- salin `auto-pr.js`, `auto-pr-staff-log.js`, dan `auto-pr-ready.js`,
-- commit, push, dan buka PR.
+Script itu menyalin `api/auto-pr-status.js`, `src/utils/auto-pr-staff-log.js`, dan
+`src/events/auto-pr-ready.js` ke repo `zomop/Zomai`, lalu buka PR (dan merge kalau
+`MERGE=1`). Vercel otomatis deploy setelah merge.
 
-Setelah itu isi environment variable di Railway/Render:
+**PR dibuat di `zomop/as`, bukan di repo bot.** Bot hanya menerima laporan progress.
 
-```
-AUTO_PR_ENABLED=true
-GH_TOKEN=github_pat_xxx
-AUTO_PR_REPO=zomop/as
-AUTO_PR_RATE_PERCENT=50
-AUTO_PR_MAX_PER_HOUR=30
-STAFF_LOG_CHANNEL_ID=...      # opsional kalau nama channel bukan staff-log
-STAFF_LOG_MESSAGE_ID=...      # opsional, supaya tetap 1 pesan setelah restart
-```
+Panduan lengkap (env var, webhook, troubleshooting): [`zomai/README.md`](zomai/README.md).
 
-**PR dibuat di `zomop/as`, bukan di repo bot.** Zomai cuma jalanin script-nya.
+### 📨 Staff log: 1 pesan yang selalu di-edit
 
-Panduan lengkap (kredensial, staff log, webhook, troubleshooting): [`zomai/README.md`](zomai/README.md).
+Bot mengirim **1 pesan** di `#staff-log`, lalu **meng-edit** pesan itu di setiap
+progress — bukan spam pesan baru. Isinya: repo, PR terakhir (bisa diklik), merged,
+gagal, kuota GitHub, durasi run, interval, tombol ▶️ Video / 📦 Repo / 🔀 PR, dan
+**video player YouTube** (`https://youtu.be/2yJgwwDcgV8?feature=shared`) karena
+URL-nya ditaruh di `content` pesan.
 
-### Cara manual (kalau nggak mau pakai script deploy)
-
-1. Salin `auto-pr.js` → `src/utils/auto-pr.js`, `auto-pr-staff-log.js` → `src/utils/auto-pr-staff-log.js`, dan `auto-pr-ready.js` → `src/events/auto-pr-ready.js`.
-2. Tidak perlu ubah `src/index.js` — file event `auto-pr-ready.js` otomatis ke-load dan nyalakan auto-PR kalau `AUTO_PR_ENABLED=true`.
-3. Set env var di atas.
-
-> Untuk repo ESM (`"type": "module"`), simpan sebagai `.cjs` atau sesuaikan import-nya.
-
-### 📨 Staff log: 1 pesan yang di-edit
-
-Bot kirim **1 pesan** di channel `staff-log`, lalu **meng-edit** pesan itu tiap progress — bukan spam pesan baru. Isinya: repo, PR terakhir (bisa diklik), merged, gagal, kuota GitHub, uptime, kecepatan, interval, dan link video YouTube (muncul video player + tombol ▶️ Video).
-
-- Channel: `STAFF_LOG_CHANNEL_ID`, atau buat channel bernama `staff-log` / `stafflog` / `staff_log` / `log-staff` / `staff-logs`.
-- Supaya tetap 1 pesan setelah restart: set `STAFF_LOG_MESSAGE_ID` (ID-nya muncul di log bot saat pesan pertama dikirim).
+Pesan dikenali dari judul embed `⚙️ Auto PR — Staff Log`, jadi walaupun bot restart,
+pesannya tetap satu. Permission bot: **SendMessages** + **ReadMessageHistory**.
 
 ### 🔑 Kredensial: pakai akun mana?
 
-Ada 2 token berbeda:
+Tidak ada akun baru yang perlu dibuat:
 
 | Token | Untuk | Keterangan |
 |---|---|---|
-| `DISCORD_TOKEN` | Login bot Discord | Sudah ada di Zomai |
-| `GH_TOKEN` | Bikin PR di `zomop/as` | Harus diisi |
+| `DISCORD_TOKEN` | Login bot Discord | Sudah ada di Vercel |
+| `AUTO_PR_STATUS_KEY` | Autentikasi laporan `as` → bot | Acak, sama di workflow & Vercel |
+| Token GitHub | Bikin + merge PR di `zomop/as` | **Token bawaan GitHub Actions** (tidak ada token tersimpan) |
 
-- **Akun utama (`zomop`)**: bikin fine-grained PAT dengan akses ke `zomop/as` → PR tercatat sebagai `zomop`.
-- **Akun kedua**: akun itu harus punya akses tulis ke `zomop/as` (invite sebagai collaborator), dan token dibuat dari akun kedua → PR tercatat sebagai akun kedua.
+- Loop memakai `github.token` bawaan workflow → PR tercatat sebagai `github-actions[bot]`.
+- Mau PR-nya **atas nama akun sendiri**? Buat fine-grained PAT (permission
+  `Contents: Read & write` + `Pull requests: Read & write` untuk `zomop/as`),
+  simpan sebagai Actions secret `GH_PAT`, lalu ganti satu baris di workflow:
+  `GH_TOKEN: ${{ secrets.GH_PAT }}`. Ganti kapan saja, tanpa ubah kode.
 
-Ganti akun nanti **gampang**: ganti `GH_TOKEN` di env, restart. Tanpa ubah kode.
-
-Permission token yang disarankan: **fine-grained PAT** → repository `zomop/as` only → `Contents: Read & write`, `Pull requests: Read & write`, `Metadata: Read-only`.
-
-> ⚠️ Jangan pernah commit token ke repo. Pakai environment variable.
-
+> ⚠️ Jangan pernah commit token ke repo. Pakai environment variable / Actions secret.
 ### Alternatif: jalankan sebagai proses terpisah (PM2)
 
 Kalau bot dijalankan di VPS dengan PM2:

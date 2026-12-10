@@ -1,83 +1,113 @@
 'use strict';
 
 /**
- * auto-pr-staff-log.js — kirim 1 pesan "staff log" yang DI-EDIT tiap progress.
+ * auto-pr-staff-log.js — SATU pesan "staff log" untuk auto-PR, selalu di-edit.
  *
- * - Cari channel: env STAFF_LOG_CHANNEL_ID, atau channel bernama
- *   staff-log / stafflog / staff_log / log-staff / staff-logs.
- * - Pesan pertama dikirim sekali, lalu selalu di-edit (bukan spam pesan baru).
- * - Isi: repo, PR terakhir, merged, gagal, kuota GitHub, uptime, kecepatan,
- *   interval, dan link video YouTube (biar muncul video player di Discord).
- * - Simpan ID pesan di data/auto-pr-staff-log.json supaya setelah restart
- *   tetap pakai pesan yang sama. Bisa juga set STAFF_LOG_MESSAGE_ID manual.
+ * Kenapa versi REST (fetch murni, tanpa discord.js)?
+ *   Supaya file yang sama bisa dipakai di dua tempat:
+ *     1. api/auto-pr-status.js      → Vercel serverless (dipanggil GitHub Actions)
+ *     2. src/events/auto-pr-ready.js → bot gateway (Discord ClientReady)
  *
- * Butuh permission bot: SendMessages, ReadMessageHistory (untuk fetch pesan).
+ * Perilaku:
+ *   - Cari channel: payload.channelId → env STAFF_LOG_CHANNEL_ID / AUTO_PR_CHANNEL_ID
+ *     → channel bernama staff-log / stafflog / staff_log / log-staff / staff-logs.
+ *   - Cari pesan lama milik bot dengan judul embed "⚙️ Auto PR — Staff Log".
+ *     Kalau ada → EDIT pesan itu. Kalau tidak → kirim sekali.
+ *   - Content pesan = URL YouTube → Discord langsung nampilkan video player.
+ *
+ * Butuh permission bot: SendMessages, ReadMessageHistory.
  */
 
-const fs = require('fs');
-const path = require('path');
-const {
-  EmbedBuilder,
-  ActionRowBuilder,
-  ButtonBuilder,
-  ButtonStyle,
-} = require('discord.js');
-
+const API = process.env.DISCORD_API_BASE || 'https://discord.com/api/v10';
 const YOUTUBE_URL =
   process.env.AUTO_PR_YOUTUBE_URL || 'https://youtu.be/2yJgwwDcgV8?feature=shared';
-const DATA_FILE = path.join(__dirname, '..', '..', 'data', 'auto-pr-staff-log.json');
-const EDIT_COOLDOWN_MS = 2500;
+const TITLE = '⚙️ Auto PR — Staff Log';
+const CHANNEL_NAMES = ['staff-log', 'stafflog', 'staff_log', 'log-staff', 'staff-logs'];
+const MAX_SEARCH = 50; // scan 50 pesan terakhir (lebih dari cukup, murah)
 
-let clientRef = null;
-let channel = null;
-let message = null;
-let latest = null;
-let lastEdit = 0;
-let editTimer = null;
+let botId = '';
+let channelCache = '';
 
-function loadState() {
+const token = () => String(process.env.DISCORD_TOKEN || '').trim();
+
+function headers(extra) {
+  return {
+    Authorization: `Bot ${token()}`,
+    'Content-Type': 'application/json',
+    'User-Agent': 'ZomaiBot/1.0 (auto-pr)',
+    ...(extra || {}),
+  };
+}
+
+function discordError(res, body) {
+  let detail = '';
   try {
-    return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+    const j = JSON.parse(body);
+    detail = j?.code ? `code ${j.code}` : '';
+    if (j?.message) detail += ` ${j.message}`;
   } catch {
-    return {};
+    detail = String(body || '').slice(0, 200);
   }
+  return new Error(`Discord ${res.status}${detail ? ` — ${detail}` : ''}`);
 }
 
-function saveState() {
+async function discord(method, path, body) {
+  const res = await fetch(API + path, {
+    method,
+    headers: headers(),
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const text = await res.text();
+  if (!res.ok) throw discordError(res, text);
+  let json = null;
   try {
-    fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
-    fs.writeFileSync(
-      DATA_FILE,
-      JSON.stringify({ channelId: channel?.id || '', messageId: message?.id || '' })
-    );
+    json = JSON.parse(text);
   } catch {
-    // filesystem mungkin read-only; tidak fatal
+    json = null;
   }
+  return json;
 }
 
-async function findChannel(client) {
-  const id = String(process.env.STAFF_LOG_CHANNEL_ID || '').trim();
-  if (id) {
-    const ch = client.channels.cache.get(id) || (await client.channels.fetch(id).catch(() => null));
-    if (ch && typeof ch.isTextBased === 'function' && ch.isTextBased()) return ch;
-  }
+// ---------- channel ----------
 
-  const names = ['staff-log', 'stafflog', 'staff_log', 'log-staff', 'staff-logs'];
-  for (const guild of client.guilds.cache.values()) {
-    const ch = guild.channels.cache.find(
-      (c) =>
-        typeof c.isTextBased === 'function' &&
-        c.isTextBased() &&
-        names.includes(c.name.toLowerCase())
+async function getBotId() {
+  if (botId) return botId;
+  const me = await discord('GET', '/users/@me');
+  botId = me?.id || '';
+  return botId;
+}
+
+async function findChannelId(explicit) {
+  const fromPayload = String(explicit || '').trim();
+  if (/^\d{15,25}$/.test(fromPayload)) return fromPayload;
+
+  const fromEnv = String(
+    process.env.STAFF_LOG_CHANNEL_ID || process.env.AUTO_PR_CHANNEL_ID || ''
+  ).trim();
+  if (/^\d{15,25}$/.test(fromEnv)) return fromEnv;
+
+  if (channelCache) return channelCache;
+
+  const guilds = (await discord('GET', '/users/@me/guilds').catch(() => null)) || [];
+  for (const guild of Array.isArray(guilds) ? guilds : []) {
+    const channels = (await discord('GET', `/guilds/${guild.id}/channels`).catch(() => null)) || [];
+    const found = (Array.isArray(channels) ? channels : []).find(
+      (c) => c && c.type === 0 && CHANNEL_NAMES.includes(String(c.name).toLowerCase())
     );
-    if (ch) return ch;
+    if (found) {
+      channelCache = found.id;
+      return channelCache;
+    }
   }
-  return null;
+  return '';
 }
 
-function uptimeText(started) {
-  if (!started) return '—';
-  const ms = Math.max(0, Date.now() - started);
+// ---------- render ----------
+
+function durationText(startedAt) {
+  const start = Number(startedAt);
+  if (!Number.isFinite(start) || start <= 0) return '—';
+  const ms = Math.max(0, Date.now() - start);
   const h = Math.floor(ms / 3600000);
   const m = Math.floor((ms % 3600000) / 60000);
   const s = Math.floor((ms % 60000) / 1000);
@@ -86,187 +116,127 @@ function uptimeText(started) {
   return `${s}s`;
 }
 
-function buildEmbed() {
-  const d = latest || {};
-  const elapsed = d.started ? Date.now() - d.started : 0;
-  const mins = Math.max(1, Math.floor(elapsed / 60000));
-  const speed = d.merged ? `${(d.merged / mins).toFixed(1)} PR/menit` : '—';
-  const interval = d.maxPerHour > 0 ? `± ${Math.ceil(3600 / d.maxPerHour / 60)} menit` : '∞';
-  const prText = d.prNumber
-    ? `[#${d.prNumber}](${d.prUrl || `https://github.com/${d.repo || 'zomop/as'}/pull/${d.prNumber}`})`
-    : '—';
-
-  return new EmbedBuilder()
-    .setTitle('⚙️ Auto PR — Staff Log')
-    .setDescription(d.status || 'Menunggu progress...')
-    .setColor(d.color ?? 0x5865f2)
-    .addFields(
-      { name: '📦 Repo', value: `\`${d.repo || 'zomop/as'}\``, inline: true },
-      { name: '🔀 PR terakhir', value: prText, inline: true },
-      { name: '✅ Merged', value: String(d.merged ?? 0), inline: true },
-      { name: '❌ Gagal', value: String(d.failed ?? 0), inline: true },
-      { name: '📊 Kuota GitHub', value: d.quota || '—', inline: true },
-      { name: '⏱️ Uptime', value: uptimeText(d.started), inline: true },
-      { name: '📈 Kecepatan', value: speed, inline: true },
-      { name: '⏭️ Interval', value: interval, inline: true },
-      { name: '🎬 Video', value: `[▶ Tonton di YouTube](${YOUTUBE_URL})`, inline: false }
-    )
-    .setFooter({ text: 'Zomai Auto PR • 1 pesan, selalu di-update' })
-    .setTimestamp(new Date());
+function intervalText(maxPerHour) {
+  const n = Number(maxPerHour);
+  if (!Number.isFinite(n) || n <= 0) return '∞ (tanpa batas)';
+  const sec = Math.round(3600 / n);
+  if (sec >= 60) return `± ${Math.ceil(sec / 60)} menit`;
+  return `± ${sec} detik`;
 }
 
-function buildRow() {
-  return new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setLabel('▶️ Video').setStyle(ButtonStyle.Link).setURL(YOUTUBE_URL),
-    new ButtonBuilder()
-      .setLabel('📦 Repo')
-      .setStyle(ButtonStyle.Link)
-      .setURL(`https://github.com/${latest?.repo || 'zomop/as'}`)
+function prText(p) {
+  const number = Number(p.prNumber);
+  if (!number) return '—';
+  const url = p.prUrl || `https://github.com/${p.repo || 'zomop/as'}/pull/${number}`;
+  return `[#${number}](${url})`;
+}
+
+function buildEmbed(p) {
+  const repo = String(p.repo || 'zomop/as');
+  return {
+    title: TITLE,
+    description: String(p.status || 'Menunggu progress...').slice(0, 2000),
+    color: Number(p.color) || 0x5865f2,
+    fields: [
+      { name: '📦 Repo', value: `\`${repo}\``, inline: true },
+      { name: '🔀 PR terakhir', value: prText(p), inline: true },
+      { name: '✅ Merged', value: String(Number(p.merged) || 0), inline: true },
+      { name: '❌ Gagal', value: String(Number(p.failed) || 0), inline: true },
+      { name: '📊 Kuota GitHub', value: String(p.quota || '—'), inline: true },
+      { name: '⏱️ Durasi run', value: durationText(p.startedAt), inline: true },
+      { name: '⏭️ Interval', value: intervalText(p.maxPerHour), inline: true },
+      {
+        name: '🎬 Video',
+        value: `[▶ Putar video ini](${YOUTUBE_URL}) — player juga muncul di atas pesan`,
+        inline: false,
+      },
+    ],
+    footer: {
+      text: `Zomai Auto PR • 1 pesan, selalu di-update${p.runId ? ` • run ${p.runId}` : ''}`,
+    },
+    timestamp: new Date().toISOString(),
+  };
+}
+
+function buildComponents(p) {
+  const repo = String(p.repo || 'zomop/as');
+  return [
+    {
+      type: 1,
+      components: [
+        { type: 2, style: 5, label: '▶️ Video', url: YOUTUBE_URL },
+        { type: 2, style: 5, label: '📦 Repo', url: `https://github.com/${repo}` },
+        ...(Number(p.prNumber)
+          ? [
+              {
+                type: 2,
+                style: 5,
+                label: `🔀 PR #${Number(p.prNumber)}`,
+                url:
+                  p.prUrl ||
+                  `https://github.com/${repo}/pull/${Number(p.prNumber)}`,
+              },
+            ]
+          : []),
+      ],
+    },
+  ];
+}
+
+// ---------- upsert ----------
+
+async function findStatusMessage(channelId) {
+  const mine = await getBotId();
+  const messages = await discord('GET', `/channels/${channelId}/messages?limit=${MAX_SEARCH}`);
+  if (!Array.isArray(messages)) return null;
+  return (
+    messages.find(
+      (m) =>
+        m &&
+        m.author &&
+        m.author.id === mine &&
+        Array.isArray(m.embeds) &&
+        m.embeds.some((e) => e && e.title === TITLE)
+    ) || null
   );
 }
 
-async function ensureMessage() {
-  if (!channel) return;
+async function upsertAutoPrStatus(payload = {}) {
+  if (!token()) throw new Error('DISCORD_TOKEN kosong');
 
-  const envMsgId = String(process.env.STAFF_LOG_MESSAGE_ID || '').trim();
-  if (envMsgId) {
-    const msg = await channel.messages.fetch(envMsgId).catch(() => null);
-    if (msg) {
-      message = msg;
-      return;
-    }
-  }
-
-  const state = loadState();
-  if (state.channelId === channel.id && state.messageId) {
-    const msg = await channel.messages.fetch(state.messageId).catch(() => null);
-    if (msg) {
-      message = msg;
-      return;
-    }
-  }
-
-  message = await channel
-    .send({
-      content: YOUTUBE_URL, // URL di content -> Discord menampilkan video player
-      embeds: [buildEmbed()],
-      components: [buildRow()],
-    })
-    .catch((error) => {
-      console.warn('[auto-pr-staff-log] gagal kirim pesan:', error.message);
-      return null;
-    });
-
-  if (message) {
-    saveState();
-    console.log(
-      `[auto-pr-staff-log] pesan baru: ${message.id} — ` +
-        `set STAFF_LOG_MESSAGE_ID=${message.id} supaya tetap 1 pesan setelah restart`
+  const channelId = await findChannelId(payload.channelId);
+  if (!channelId) {
+    throw new Error(
+      'Channel staff log tidak ditemukan — set STAFF_LOG_CHANNEL_ID atau buat channel bernama staff-log'
     );
   }
-}
 
-async function flush() {
-  editTimer = null;
-  if (!message || !channel) return;
-  try {
-    await message.edit({
-      content: YOUTUBE_URL,
-      embeds: [buildEmbed()],
-      components: [buildRow()],
-    });
-    lastEdit = Date.now();
-  } catch {
-    // pesan mungkin terhapus -> buat ulang
-    message = null;
-    await ensureMessage();
-  }
-}
+  const existing = await findStatusMessage(channelId);
+  const body = {
+    content: YOUTUBE_URL, // URL di content → Discord render video player
+    embeds: [buildEmbed(payload)],
+    components: buildComponents(payload),
+    allowed_mentions: { parse: [] },
+  };
 
-function scheduleEdit() {
-  const now = Date.now();
-  if (now - lastEdit >= EDIT_COOLDOWN_MS) {
-    flush();
-  } else if (!editTimer) {
-    editTimer = setTimeout(flush, EDIT_COOLDOWN_MS - (now - lastEdit));
-  }
-}
-
-async function onProgress(event) {
-  const d = latest || { merged: 0, failed: 0, started: Date.now() };
-
-  switch (event.type) {
-    case 'start':
-      d.started = Date.now();
-      d.repo = event.repo;
-      d.maxPerHour = event.maxPerHour;
-      d.status = `🟢 **Jalan** — maksimal ${event.ratePercent}% kuota · ${event.maxPerHour || '∞'} PR/jam`;
-      d.color = 0x57f287;
-      break;
-    case 'iteration':
-      d.status = `🔄 Iterasi #${event.iteration} — menyiapkan PR...`;
-      d.color = 0x5865f2;
-      break;
-    case 'pr':
-      d.prNumber = event.prNumber;
-      d.prUrl = event.prUrl;
-      d.status = `📝 PR #${event.prNumber} dibuat — menunggu merge...`;
-      d.color = 0xfee75c;
-      break;
-    case 'merged':
-      d.merged = event.merged;
-      d.failed = event.failed;
-      d.prNumber = event.prNumber;
-      d.prUrl = event.prUrl;
-      d.status = `✅ PR #${event.prNumber} merged — lanjut...`;
-      d.color = 0x57f287;
-      break;
-    case 'failed':
-      d.failed = event.failed;
-      d.status = `❌ Iterasi #${event.iteration} gagal: ${String(event.error).slice(0, 150)}`;
-      d.color = 0xed4245;
-      break;
-    case 'rate':
-      d.quota = `${event.remaining}/${event.limit} (${event.percent}%)`;
-      d.status = `⏳ Kuota ${event.percent}% — tunggu ${event.waitSec}s`;
-      d.color = 0xfee75c;
-      break;
-    case 'sleep':
-      d.status = `⏳ Batas ${event.maxPerHour} PR/jam — tunggu ${event.seconds}s`;
-      d.color = 0xfee75c;
-      break;
-    case 'stop':
-      d.status = `🛑 Berhenti — ${event.merged} merged, ${event.failed} gagal`;
-      d.color = 0xed4245;
-      break;
-    default:
-      break;
-  }
-
-  latest = d;
-
-  if (!clientRef) return;
-  if (!channel) channel = await findChannel(clientRef);
-  if (!channel) return;
-  if (!message) await ensureMessage();
-  scheduleEdit();
-}
-
-async function startAutoPrStaffLog(client) {
-  clientRef = client;
-  channel = await findChannel(client);
-
-  if (!channel) {
-    console.warn(
-      '[auto-pr-staff-log] channel staff log tidak ditemukan. ' +
-        'Set STAFF_LOG_CHANNEL_ID atau buat channel bernama staff-log.'
+  if (existing) {
+    const edited = await discord(
+      'PATCH',
+      `/channels/${channelId}/messages/${existing.id}`,
+      body
     );
-  } else {
-    console.log(`[auto-pr-staff-log] channel: #${channel.name} (${channel.id})`);
-    await ensureMessage();
+    return { action: 'edited', messageId: edited?.id || existing.id, channelId };
   }
 
-  return onProgress;
+  const created = await discord('POST', `/channels/${channelId}/messages`, body);
+  return { action: 'created', messageId: created?.id || '', channelId };
 }
 
-module.exports = { startAutoPrStaffLog, onProgress };
+module.exports = {
+  upsertAutoPrStatus,
+  buildEmbed,
+  buildComponents,
+  findChannelId,
+  TITLE,
+  YOUTUBE_URL,
+};
