@@ -53,7 +53,9 @@ const cfg = {
   repo: process.env.AUTO_PR_REPO || 'zomop/as',
   file: process.env.AUTO_PR_FILE || 'AUTO_PR_LOG.md',
   base: process.env.AUTO_PR_BASE || 'main',
-  token: process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '',
+  // Token: pakai PAT milik owner (AUTO_PR_GH_TOKEN) kalau ada → PR/commit atas nama dia.
+  // Kalau nggak ada, jatuh ke GITHUB_TOKEN (PR jadi atas nama github-actions[bot]).
+  token: process.env.AUTO_PR_GH_TOKEN || process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '',
   ratePercent: num(process.env.AUTO_PR_RATE_PERCENT, 50),
   maxPerHour: num(process.env.AUTO_PR_MAX_PER_HOUR, 30),
   minGapMs: num(process.env.AUTO_PR_MIN_GAP_MS, 1000),
@@ -61,6 +63,10 @@ const cfg = {
   count: num(process.env.AUTO_PR_COUNT, 0), // 0 = tanpa batas
   dryRun: process.env.AUTO_PR_DRY_RUN === 'true',
   mergeMethod: process.env.AUTO_PR_MERGE_METHOD || 'merge',
+  // Identitas author commit — MESTI email yang terverifikasi di akun GitHub,
+  // biar commit-nya nyambung ke profil (bukan avatar default).
+  authorName: process.env.AUTO_PR_AUTHOR_NAME || 'zomop',
+  authorEmail: process.env.AUTO_PR_AUTHOR_EMAIL || 'zomop@users.noreply.github.com',
 };
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -132,6 +138,11 @@ function waitAfter(res) {
   if (Number.isFinite(retryAfter) && retryAfter > 0) return retryAfter;
   if (rl.reset) return Math.max(5, rl.reset - Math.floor(Date.now() / 1000) + 5);
   return 60;
+}
+
+// author/committer commit — dipakai di semua PUT /contents
+function gitAuthor() {
+  return { name: cfg.authorName, email: cfg.authorEmail };
 }
 
 async function api(method, apiPath, body, retry = 0) {
@@ -249,6 +260,8 @@ async function runOne(iteration) {
     message: `auto: update #${number}`,
     content: Buffer.from(content).toString('base64'),
     branch,
+    author: gitAuthor(),
+    committer: gitAuthor(),
   };
   if (blob) body.sha = blob;
 
@@ -268,6 +281,8 @@ async function runOne(iteration) {
       message: `auto: update #${number}`,
       content: Buffer.from(content2).toString('base64'),
       branch,
+      author: gitAuthor(),
+      committer: gitAuthor(),
     };
     if (blob) body2.sha = blob;
     p = await api('PUT', `/repos/${cfg.repo}/contents/${encodeURIComponent(cfg.file)}`, body2);
@@ -329,6 +344,8 @@ async function runOne(iteration) {
         message: `auto: update #${n2}`,
         content: Buffer.from(c2).toString('base64'),
         branch,
+        author: gitAuthor(),
+        committer: gitAuthor(),
       };
       if (b) body2.sha = b;
       const p2 = await api('PUT', `/repos/${cfg.repo}/contents/${encodeURIComponent(cfg.file)}`, body2);
@@ -366,7 +383,7 @@ async function enforceMaxPerHour() {
 async function startAutoPr(options = {}) {
   if (running) return;
   if (!cfg.token) {
-    log('GH_TOKEN / GITHUB_TOKEN kosong — auto-pr tidak jalan');
+    log('AUTO_PR_GH_TOKEN / GH_TOKEN / GITHUB_TOKEN kosong — auto-pr tidak jalan');
     return;
   }
   onProgress = typeof options.onProgress === 'function' ? options.onProgress : null;

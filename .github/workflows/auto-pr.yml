@@ -53,7 +53,12 @@ jobs:
 
       - name: Loop auto-PR (maks 5 jam 45 menit)
         env:
-          GH_TOKEN: ${{ github.token }}
+          # PAT milik owner → PR & commit atas nama lo, bukan github-actions[bot].
+          # Kalau secret AUTO_PR_GH_TOKEN belum diisi, otomatis pakai token bawaan.
+          GH_TOKEN: ${{ secrets.AUTO_PR_GH_TOKEN || github.token }}
+          AUTO_PR_GH_TOKEN: ${{ secrets.AUTO_PR_GH_TOKEN || github.token }}
+          AUTO_PR_AUTHOR_NAME: ${{ vars.AUTO_PR_AUTHOR_NAME || 'zomop' }}
+          AUTO_PR_AUTHOR_EMAIL: ${{ vars.AUTO_PR_AUTHOR_EMAIL || 'zomop@users.noreply.github.com' }}
           AUTO_PR_ENABLED: "true"
           AUTO_PR_REPO: zomop/as
           AUTO_PR_BASE: main

@@ -137,15 +137,33 @@ Tidak ada akun baru yang perlu dibuat:
 |---|---|---|
 | `DISCORD_TOKEN` | Login bot Discord | Sudah ada di Vercel |
 | `AUTO_PR_STATUS_KEY` | Autentikasi laporan `as` → bot | Acak, sama di workflow & Vercel |
-| Token GitHub | Bikin + merge PR di `zomop/as` | **Token bawaan GitHub Actions** (tidak ada token tersimpan) |
+| `AUTO_PR_GH_TOKEN` | Bikin + merge PR di `zomop/as` | **PAT milik lo**, disimpan sebagai Actions secret |
 
-- Loop memakai `github.token` bawaan workflow → PR tercatat sebagai `github-actions[bot]`.
-- Mau PR-nya **atas nama akun sendiri**? Buat fine-grained PAT (permission
-  `Contents: Read & write` + `Pull requests: Read & write` untuk `zomop/as`),
-  simpan sebagai Actions secret `GH_PAT`, lalu ganti satu baris di workflow:
-  `GH_TOKEN: ${{ secrets.GH_PAT }}`. Ganti kapan saja, tanpa ubah kode.
+#### Mau PR-nya atas nama lo (bukan `github-actions[bot]`)
 
-> ⚠️ Jangan pernah commit token ke repo. Pakai environment variable / Actions secret.
+Cara pasangnya **cuma sekali**, nggak perlu ubah kode:
+
+1. Bikin token di GitHub: **Settings → Developer settings → Personal access tokens →
+   Tokens (classic) → Generate new token (classic)**.
+   Centang scope **`repo`** (full control repository). Fine-grained juga bisa:
+   `Contents: Read & write` + `Pull requests: Read & write` untuk `zomop/as`.
+2. Buka repo **`zomop/as` → Settings → Secrets and variables → Actions →
+   New repository secret**.
+   - Name: `AUTO_PR_GH_TOKEN`
+   - Secret: `ghp_...` tadi → **Add secret**.
+   > ⚠️ Token **jangan** ditempel di chat, di file repo, atau di `.env`.
+   > Cuma boleh hidup di tempat itu (Actions secret) — GitHub yang menyimpannya terenkripsi.
+3. (Opsional) Masih di halaman yang sama, tab **Variables** (bukan Secrets), tambah:
+   - `AUTO_PR_AUTHOR_NAME` → nama yang mau tampil di commit (mis. `zomop`)
+   - `AUTO_PR_AUTHOR_EMAIL` → **email yang terverifikasi** di akun GitHub
+     (Settings → Emails). Kalau salah, commit tetap jalan tapi avatarnya nggak nyambung ke profil.
+4. Selesai. Workflow otomatis pakai token itu — kalau `AUTO_PR_GH_TOKEN` kosong,
+   dia balik ke token bawaan (`github-actions[bot]`), jadi loop nggak pernah mati.
+
+Setelah secret terisi, PR & commit baru bakal tercatat atas nama lo.
+Run yang lagi jalan masih pakai token lama — cancel & dispatch ulang
+(atau tunggu shift berikutnya, maks 5j45m) biar langsung kepakai.
+
 ### Alternatif: jalankan sebagai proses terpisah (PM2)
 
 Kalau bot dijalankan di VPS dengan PM2:
