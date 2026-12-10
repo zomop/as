@@ -75,7 +75,25 @@ for f in api/auto-pr-status.js src/utils/auto-pr-staff-log.js src/events/auto-pr
   node --check "$f"
 done
 
-git add api/auto-pr-status.js src/utils/auto-pr-staff-log.js src/events/auto-pr-ready.js
+# .vercelignore Zomai mengecualikan src/ → modul yang di-require api/auto-pr-status.js
+# ikut hilang dari deployment (HTTP 500 FUNCTION_INVOCATION_FAILED). Buka pengecualian.
+if [ -f .vercelignore ] && ! grep -q 'auto-pr-staff-log.js' .vercelignore; then
+  python3 - <<'PYEOF'
+import io
+p = '.vercelignore'
+lines = io.open(p, encoding='utf-8').read().splitlines()
+out = []
+for ln in lines:
+    if ln.strip() == 'src/':
+        out += ['src/*', '!src/utils', 'src/utils/*', '!src/utils/auto-pr-staff-log.js']
+    else:
+        out.append(ln)
+io.open(p, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+PYEOF
+  echo "  ✓ .vercelignore: pengecualian untuk src/utils/auto-pr-staff-log.js"
+fi
+
+git add .vercelignore api/auto-pr-status.js src/utils/auto-pr-staff-log.js src/events/auto-pr-ready.js
 git -c user.name="zomop" -c user.email="zomop@users.noreply.github.com" \
   commit -q -m "feat(auto-pr): staff log 1 pesan via endpoint status (dari zomop/as)"
 
