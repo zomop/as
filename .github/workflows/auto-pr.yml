@@ -1,0 +1,60 @@
+name: Auto PR — Zomai (loop otomatis)
+
+# Loop auto-PR yang jalan sendiri, tanpa perlu dijalanin manual:
+#
+#   1. Tiap 30 menit → jalankan auto-pr-runner.js
+#   2. auto-pr.js bikin PR baru di repo ini (zomop/as), lalu langsung merge
+#   3. Tiap progress di-POST ke bot Zomai:
+#        https://zomai-bot-andre-dev4.vercel.app/api/auto-pr-status
+#      → Zomai meng-EDIT 1 pesan di #staff-log (1576119707575259216)
+#        lengkap dengan video player YouTube.
+#
+# Kenapa loop-nya di sini (bukan di dalam bot)?
+#   Token bawaan GitHub Actions di repo bot (zomop/Zomai) cuma bisa nulis ke
+#   repo itu sendiri, sedangkan zomop/as repo private terpisah. Token bawaan
+#   workflow ini otomatis punya akses tulis ke zomop/as → PR-nya jalan tanpa
+#   perlu nyimpen token siapa pun.
+#
+# Kunci `AUTO_PR_STATUS_KEY` harus sama dengan env AUTO_PR_STATUS_KEY di proyek
+# Vercel `zomai-bot`. Repo ini private, jadi aman ditulis di sini; kalau repo
+# dibuat publik, pindahkan ke Settings → Secrets → Actions.
+
+on:
+  schedule:
+    - cron: "*/30 * * * *" # tiap 30 menit (UTC)
+  workflow_dispatch: # tombol "Run workflow" buat tes manual
+
+permissions:
+  contents: write # push branch + tulis file lewat API
+  pull-requests: write # bikin & merge PR
+
+concurrency:
+  group: auto-pr-loop
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Action di-pin ke commit SHA (supply-chain hardening); versi: checkout v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+
+      - name: Jalankan auto-PR + lapor ke Zomai
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTO_PR_ENABLED: "true"
+          AUTO_PR_REPO: zomop/as
+          AUTO_PR_BASE: main
+          AUTO_PR_COUNT: "2" # 2 PR per run → ±4 PR/jam, ±96/hari
+          AUTO_PR_RATE_PERCENT: "50" # pakai maksimal 50% kuota GitHub
+          AUTO_PR_MAX_PER_HOUR: "30"
+          AUTO_PR_STATUS_URL: "https://zomai-bot-andre-dev4.vercel.app/api/auto-pr-status?channel=1576119707575259216"
+          AUTO_PR_STATUS_KEY: "ae0d6bfc5613310a83aa08c49d684d8f6014762906a562e42c788a2ff53cd410"
+        run: node auto-pr-runner.js
