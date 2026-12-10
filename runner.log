@@ -1,54 +1,200 @@
-[auto-pr-runner] mulai run 48456453609 → zomop/as (lapor: aktif)
-[auto-pr] ⚡ mulai: zomop/as · 50% kuota · 30 PR/jam · dry-run=false
-[auto-pr-runner] lapor ke Zomai: HTTP 404 The page could not be found
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
 
-NOT_FOUND
+FUNCTION_INVOCATION_FAILED
 
-iad1::52qjx-1796869582964-f7443de8ae92
+cle1::k5l4n-1796870020188-ef7d504d0532
 
-[auto-pr-runner] lapor ke Zomai: HTTP 404 The page could not be found
+[auto-pr] ✓ PR #31 merged (1 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
 
-NOT_FOUND
+FUNCTION_INVOCATION_FAILED
 
-iad1::skm86-1796869585378-25d92fdd7647
+cle1::f2l48-1796870025188-06d3bec51b46
 
-[auto-pr-runner] lapor ke Zomai: HTTP 404 The page could not be found
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
 
-NOT_FOUND
+FUNCTION_INVOCATION_FAILED
 
-iad1::tzjql-1796869588500-e0913b0085bd
+cle1::4q9fn-1796870027095-49bc680a54e5
 
-[auto-pr] ✓ PR #28 merged (1 total)
-[auto-pr-runner] lapor ke Zomai: HTTP 404 The page could not be found
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
 
-NOT_FOUND
+FUNCTION_INVOCATION_FAILED
 
-iad1::g6xxv-1796869591117-9a2da6bc18cb
+cle1::66kcj-1796870030531-1560379ae5f0
 
-[auto-pr-runner] lapor ke Zomai: HTTP 404 The page could not be found
+[auto-pr] ✓ PR #32 merged (2 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
 
-NOT_FOUND
+FUNCTION_INVOCATION_FAILED
 
-iad1::skm86-1796869593618-8beb4087ca27
+cle1::wwp9l-1796870035485-3bd8b6c6a204
 
-[auto-pr-runner] lapor ke Zomai: HTTP 404 The page could not be found
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
 
-NOT_FOUND
+FUNCTION_INVOCATION_FAILED
 
-iad1::mlmvw-1796869596118-4f943f3bace4
+cle1::hgnmw-1796870037443-db9dcc08e969
 
-[auto-pr] ✓ PR #29 merged (2 total)
-[auto-pr-runner] lapor ke Zomai: HTTP 404 The page could not be found
+[auto-pr] ✓ PR #33 merged (3 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
 
-NOT_FOUND
+FUNCTION_INVOCATION_FAILED
 
-iad1::hngrn-1796869598617-b64b0cdd9d6f
+cle1::pr8qp-1796870040909-168546f11fad
 
-[auto-pr] selesai: 2 merged, 0 gagal
-[auto-pr-runner] lapor ke Zomai: HTTP 404 The page could not be found
+[auto-pr] ✓ PR #34 merged (4 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
 
-NOT_FOUND
+FUNCTION_INVOCATION_FAILED
 
-iad1::ttnjr-1796869601122-33edd6719fc0
+cle1::5dqhq-1796870045898-ed8c831230ce
 
-[auto-pr-runner] selesai
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::pm47d-1796870047827-a449eca4ad33
+
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::x2fkb-1796870051250-725023b9693c
+
+[auto-pr] ✓ PR #35 merged (5 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::tn45z-1796870056227-759e90112ae8
+
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::8bxhs-1796870058137-71d233c22a7c
+
+[auto-pr] ✓ PR #36 merged (6 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::sq9jd-1796870061553-d498cc6fe665
+
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::rvd45-1796870066511-92ce7067ca6a
+
+[auto-pr] ✓ PR #37 merged (7 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::5zxfv-1796870068433-24e90c0310f3
+
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::46sz9-1796870071866-0ee2ed019010
+
+[auto-pr] ✓ PR #38 merged (8 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::csnh6-1796870076920-bf5847a8e726
+
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::qcbhc-1796870078846-bb650ccb287f
+
+[auto-pr] ✓ PR #39 merged (9 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::vggd7-1796870082266-b5ae1a673092
+
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::xljtq-1796870087223-ad8dafce8bc8
+
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::bchdg-1796870089162-e4847fcb0f13
+
+[auto-pr] ✓ PR #40 merged (10 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::5nhjl-1796870092585-edddb950a5c5
+
+[auto-pr] ✓ PR #41 merged (11 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::h7rx4-1796870097526-b733a5e697b5
+
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::g7gvl-1796870099435-b57d3c9e6db9
+
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::99g5f-1796870102850-d7a04d2ecfc4
+
+[auto-pr] ✓ PR #42 merged (12 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::jqrwb-1796870107835-8b7787c4ced2
+
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::646vp-1796870109767-4e0b64dddb67
+
+[auto-pr] ✓ PR #44 merged (13 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::wr662-1796870113204-0aa56d04ff76
+
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::tmq6h-1796870118168-9d241bb4cb9b
+
+[auto-pr] ✓ PR #45 merged (14 total)
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::jmtnf-1796870120099-8766aff812d7
+
+[auto-pr-runner] lapor ke Zomai: HTTP 500 A server error has occurred
+
+FUNCTION_INVOCATION_FAILED
+
+cle1::mvd5l-1796870123498-465b61f5343f
+
