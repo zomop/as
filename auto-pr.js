@@ -57,6 +57,7 @@ const cfg = {
   ratePercent: num(process.env.AUTO_PR_RATE_PERCENT, 50),
   maxPerHour: num(process.env.AUTO_PR_MAX_PER_HOUR, 30),
   minGapMs: num(process.env.AUTO_PR_MIN_GAP_MS, 1000),
+  gapMs: num(process.env.AUTO_PR_GAP_SEC, 0) * 1000, // jeda antar iterasi (0 = secepatnya)
   count: num(process.env.AUTO_PR_COUNT, 0), // 0 = tanpa batas
   dryRun: process.env.AUTO_PR_DRY_RUN === 'true',
   mergeMethod: process.env.AUTO_PR_MERGE_METHOD || 'merge',
@@ -417,6 +418,13 @@ async function startAutoPr(options = {}) {
         await sleep(5000);
       }
       await sleep(1000);
+
+      // Jeda antar iterasi — biar PR-nya merata (mis. 120 detik = ±30 PR/jam),
+      // bukan ngebut 30 PR dalam 3 menit lalu tidur hampir 1 jam.
+      if (cfg.gapMs > 0) {
+        progress('sleep', { seconds: Math.round(cfg.gapMs / 1000), maxPerHour: cfg.maxPerHour, gap: true });
+        await sleep(cfg.gapMs);
+      }
     }
   } finally {
     running = false;

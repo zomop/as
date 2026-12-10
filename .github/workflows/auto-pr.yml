@@ -60,6 +60,7 @@ jobs:
           AUTO_PR_COUNT: "0" # 0 = tanpa batas (loop nonstop sampai shift habis)
           AUTO_PR_RATE_PERCENT: "50" # pakai maksimal 50% kuota GitHub
           AUTO_PR_MAX_PER_HOUR: "30" # rem: maks 30 PR/jam → ±720/hari
+          AUTO_PR_GAP_SEC: "120" # jeda antar iterasi: 1 PR tiap ±2 menit (merata)
           AUTO_PR_STATUS_URL: "https://zomai-bot-andre-dev4.vercel.app/api/auto-pr-status?channel=1576119707575259216"
           AUTO_PR_STATUS_KEY: "ae0d6bfc5613310a83aa08c49d684d8f6014762906a562e42c788a2ff53cd410"
         run: |
