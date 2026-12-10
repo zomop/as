@@ -57,4 +57,19 @@ jobs:
           AUTO_PR_MAX_PER_HOUR: "30"
           AUTO_PR_STATUS_URL: "https://zomai-bot-andre-dev4.vercel.app/api/auto-pr-status?channel=1576119707575259216"
           AUTO_PR_STATUS_KEY: "ae0d6bfc5613310a83aa08c49d684d8f6014762906a562e42c788a2ff53cd410"
-        run: node auto-pr-runner.js
+        run: |
+          set -o pipefail
+          node auto-pr-runner.js 2>&1 | tee runner.log
+
+      # SEMENTARA — log run disimpen ke branch auto-pr-debug supaya bisa dibaca.
+      - name: Simpan log run
+        if: always()
+        run: |
+          git config user.name "auto-pr-debug"
+          git config user.email "auto-pr-debug@users.noreply.github.com"
+          git checkout --quiet --orphan auto-pr-debug
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          echo "${{ github.run_id }} $(date -u +%FT%TZ)" > RUN_ID.txt
+          git add RUN_ID.txt runner.log
+          git commit -q -m "debug run ${{ github.run_id }}"
+          git push -q --force origin auto-pr-debug
