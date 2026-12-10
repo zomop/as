@@ -4,7 +4,7 @@ Dua repo ini sekarang saling terhubung **tanpa perlu dijalanin manual**:
 
 ```
 ┌─────────────────────────────── zomop/as (private) ───────────────────────────────┐
-│  .github/workflows/auto-pr.yml   ← jalan sendiri tiap 30 menit                   │
+│  .github/workflows/auto-pr.yml   ← jalan NONSTOP 24/7 (shift 5j45m)             │
 │    └─ auto-pr-runner.js                                                       │
 │         └─ auto-pr.js        → bikin PR + merge di zomop/as                    │
 └───────────────────────────────────┬────────────────────────────────────────────┘
@@ -41,7 +41,8 @@ punya akses tulis ke repo itu → jalan tanpa perlu menyimpan token siapa pun.
 | `deploy-to-zomai.sh` | lokal | Salin 3 file di atas ke repo bot, buka PR, (opsional) merge |
 | `apply-remote.sh` | lokal / sesi lain | Sama, tapi file-nya diambil lewat GitHub API (tanpa clone `zomop/as`) |
 | `../auto-pr-runner.js` | `zomop/as` | Jalankan `auto-pr.js` sekali + lapor tiap progress ke bot |
-| `../.github/workflows/auto-pr.yml` | `zomop/as` | Cron 30 menit + tombol **Run workflow** |
+| `../.github/workflows/auto-pr.yml` | `zomop/as` | Loop 24/7: shift 5j45m + self-dispatch + tombol **Run workflow** |
+| `../.github/workflows/auto-pr-watchdog.yml` | `zomop/as` | Nyalakan lagi loop kalau mati (tiap 15 menit) |
 
 ## 🚀 Deploy ke Zomai
 
@@ -106,14 +107,15 @@ Lalu isi **satu** env var di Vercel (sudah diisi saat setup):
 
 | Variabel | Nilai sekarang | Keterangan |
 | --- | --- | --- |
-| `AUTO_PR_COUNT` | `2` | jumlah PR per run (±4 PR/jam) |
+| `AUTO_PR_COUNT` | `0` | `0` = tanpa batas (loop nonstop sampai shift habis) |
 | `AUTO_PR_RATE_PERCENT` | `50` | pakai maksimal 50% kuota GitHub API |
 | `AUTO_PR_MAX_PER_HOUR` | `30` | rem tambahan kalau workflow dijalankan manual berkali-kali |
 | `AUTO_PR_STATUS_URL` | `…/api/auto-pr-status?channel=1576119707575259216` | tujuan laporan |
 | `AUTO_PR_STATUS_KEY` | kunci yang sama dengan Vercel | jangan diedit sebagian |
 
-Mau lebih sering/nggak? Edit `cron` di workflow:
-`*/30 * * * *` = tiap 30 menit, `0 * * * *` = tiap 1 jam, `*/10 * * * *` = tiap 10 menit.
+Loop-nya jalan **nonstop**: job shift 5 jam 45 menit, lalu self-dispatch nyambung
+ke run berikutnya. Cron `0 */6 * * *` di workflow itu cuma pengaman kalau
+chain-nya putus; `auto-pr-watchdog.yml` ngecek tiap 15 menit buat nyalain lagi.
 
 ## 📨 Staff log: 1 pesan yang selalu di-edit
 
@@ -189,8 +191,8 @@ Jalankan workflow: **Actions → Auto PR — Zomai → Run workflow**, lalu cek
 
 ## ⚠️ Peringatan
 
-- Membuat PR tanpa henti bisa dianggap spam. `AUTO_PR_COUNT=2` per 30 menit itu
-  ±96 PR/hari — cukup untuk demo, jangan dibikin lebih agresif.
+- Membuat PR tanpa henti bisa dianggap spam. `AUTO_PR_MAX_PER_HOUR=30` itu ±720
+  PR/hari — kalau mau lebih tenang, turunkan jadi `6`–`12` di workflow (1 baris).
 - Workflow pakai `permissions: contents: write, pull-requests: write` — jangan
   ditambah `secrets: write` dsb.
 - Kalau `zomop/as` suatu saat dibuat publik: pindahkan `AUTO_PR_STATUS_KEY` ke

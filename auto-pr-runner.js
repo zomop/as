@@ -32,8 +32,46 @@ const MIN_GAP_MS = 2500;
 const RUN_ID = process.env.GITHUB_RUN_ID || `local-${Date.now()}`;
 const REPO = cfg.repo || 'zomop/as';
 
+const GITHUB_API = 'https://api.github.com';
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const log = (msg) => console.log(`[auto-pr-runner] ${msg}`);
+
+function githubHeaders() {
+  return {
+    Authorization: `Bearer ${cfg.token}`,
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'User-Agent': 'zomop-as-auto-pr/1.0',
+  };
+}
+
+/**
+ * Bersihin branch `auto/pr-*` sisa run sebelumnya.
+ * Kalau job dimatikan di tengah iterasi (SIGTERM pas shift ganti), branch-nya
+ * nggak sempat kehapus → tanpa ini lama-lama numpuk ratusan branch.
+ */
+async function cleanupStaleBranches() {
+  if (!cfg.token) return;
+  try {
+    const res = await fetch(`${GITHUB_API}/repos/${cfg.repo}/branches?per_page=100`, {
+      headers: githubHeaders(),
+    });
+    if (!res.ok) return;
+    const branches = await res.json();
+    const stale = (Array.isArray(branches) ? branches : []).filter((b) =>
+      /^auto\/pr-/.test(String(b?.name || ''))
+    );
+    for (const branch of stale) {
+      await fetch(
+        `${GITHUB_API}/repos/${cfg.repo}/git/refs/heads/${encodeURIComponent(branch.name)}`,
+        { method: 'DELETE', headers: githubHeaders() }
+      ).catch(() => {});
+    }
+    if (stale.length) log(`bersihkan ${stale.length} branch sisa run lama`);
+  } catch (error) {
+    log(`cleanup branch dilewati: ${error.message}`);
+  }
+}
 
 // ---------- state yang dikirim ke bot ----------
 
@@ -184,6 +222,24 @@ function onProgress(event = {}) {
   report();
 }
 
+// ---------- mati yang rapi (shift ganti / stop manual) ----------
+
+let stopping = false;
+function shutdown(reason) {
+  if (stopping) return;
+  stopping = true;
+  state.event = 'shift-end';
+  state.status = `⏸ **Shift selesai** (${reason}) — nyambung otomatis ke run berikutnya.`;
+  state.color = 0xfee75c;
+  lastSignature = ''; // paksa kirim walau statusnya mirip
+  log(`stop: ${reason}`);
+  report();
+  Promise.resolve(chain).finally(() => process.exit(0));
+  setTimeout(() => process.exit(0), 8000).unref(); // jaga-jaga kalau Discord lambat
+}
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
+
 // ---------- main ----------
 
 (async () => {
@@ -199,6 +255,7 @@ function onProgress(event = {}) {
   }
 
   log(`mulai run ${RUN_ID} → ${REPO} (lapor: ${STATUS_URL ? 'aktif' : 'mati'})`);
+  await cleanupStaleBranches();
   await startAutoPr({ onProgress });
   await chain; // pastikan laporan terakhir sudah terkirim
   log('selesai');

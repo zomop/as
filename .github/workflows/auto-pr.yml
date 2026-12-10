@@ -1,41 +1,46 @@
-name: Auto PR — Zomai (loop otomatis)
+name: Auto PR — Zomai (loop 24/7)
 
-# Loop auto-PR yang jalan sendiri, tanpa perlu dijalanin manual:
+# Loop auto-PR yang NONSTOP 24/7 — pola sama kayak bot-online.yml di repo bot:
 #
-#   1. Tiap 30 menit → jalankan auto-pr-runner.js
-#   2. auto-pr.js bikin PR baru di repo ini (zomop/as), lalu langsung merge
-#   3. Tiap progress di-POST ke bot Zomai:
-#        https://zomai-bot-andre-dev4.vercel.app/api/auto-pr-status
-#      → Zomai meng-EDIT 1 pesan di #staff-log (1576119707575259216)
-#        lengkap dengan video player YouTube.
+#   1. Job ini jalan maksimal 5 jam 45 menit (batas aman GitHub Actions).
+#   2. Di akhir job, job MEN-TRIGGER DIRINYA SENDIRI (self-dispatch) → run baru
+#      langsung antre di concurrency group yang sama, nyambung begitu job lama
+#      selesai. Jadi loop-nya praktis tanpa jeda.
+#   3. Cron tiap 6 jam cuma jaring pengaman kalau self-dispatch gagal, dan
+#      auto-pr-watchdog.yml ngecek tiap 15 menit buat nyalain kalau mati.
+#
+# Tiap iterasi: bikin PR baru di repo ini → merge → hapus branch.
+# Tiap progress di-POST ke bot Zomai:
+#   https://zomai-bot-andre-dev4.vercel.app/api/auto-pr-status
+#   → Zomai meng-EDIT 1 pesan di #staff-log (1576119707575259216) + video player.
 #
 # Kenapa loop-nya di sini (bukan di dalam bot)?
 #   Token bawaan GitHub Actions di repo bot (zomop/Zomai) cuma bisa nulis ke
 #   repo itu sendiri, sedangkan zomop/as repo private terpisah. Token bawaan
-#   workflow ini otomatis punya akses tulis ke zomop/as → PR-nya jalan tanpa
-#   perlu nyimpen token siapa pun.
+#   workflow ini otomatis punya akses tulis ke zomop/as.
 #
-# Kunci `AUTO_PR_STATUS_KEY` harus sama dengan env AUTO_PR_STATUS_KEY di proyek
+# Kunci AUTO_PR_STATUS_KEY harus sama dengan env AUTO_PR_STATUS_KEY di proyek
 # Vercel `zomai-bot`. Repo ini private, jadi aman ditulis di sini; kalau repo
 # dibuat publik, pindahkan ke Settings → Secrets → Actions.
 
 on:
   schedule:
-    - cron: "*/30 * * * *" # tiap 30 menit (UTC)
-  workflow_dispatch: # tombol "Run workflow" buat tes manual
+    - cron: "0 */6 * * *" # pengaman: nyalain tiap 6 jam kalau chain-nya putus
+  workflow_dispatch: # tombol "Run workflow" buat start manual
 
 permissions:
-  contents: write # push branch + tulis file lewat API
+  contents: write # push branch + tulis file lewat API + hapus branch sisa
   pull-requests: write # bikin & merge PR
+  actions: write # self-dispatch biar loop nyambung 24/7
 
 concurrency:
-  group: auto-pr-loop
+  group: auto-pr-loop-24-7
   cancel-in-progress: false
 
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 350 # 5j50m — harus lebih besar dari 20700 detik di bawah
     steps:
       # Action di-pin ke commit SHA (supply-chain hardening); versi: checkout v4
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -46,24 +51,25 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Jalankan auto-PR + lapor ke Zomai
+      - name: Loop auto-PR (maks 5 jam 45 menit)
         env:
           GH_TOKEN: ${{ github.token }}
           AUTO_PR_ENABLED: "true"
           AUTO_PR_REPO: zomop/as
           AUTO_PR_BASE: main
-          AUTO_PR_COUNT: "2" # 2 PR per run → ±4 PR/jam, ±96/hari
+          AUTO_PR_COUNT: "0" # 0 = tanpa batas (loop nonstop sampai shift habis)
           AUTO_PR_RATE_PERCENT: "50" # pakai maksimal 50% kuota GitHub
-          AUTO_PR_MAX_PER_HOUR: "30"
+          AUTO_PR_MAX_PER_HOUR: "30" # rem: maks 30 PR/jam → ±720/hari
           AUTO_PR_STATUS_URL: "https://zomai-bot-andre-dev4.vercel.app/api/auto-pr-status?channel=1576119707575259216"
           AUTO_PR_STATUS_KEY: "ae0d6bfc5613310a83aa08c49d684d8f6014762906a562e42c788a2ff53cd410"
         run: |
           set -o pipefail
           node auto-pr-runner.js 2>&1 | tee runner.log
+          exit 0
 
       # Log run disimpen ke branch auto-pr-debug (bisa dibaca lewat API/GitHub).
-      # Berguna kalau loop-nya gagal diam-diam (mis. izin PR belum dibuka).
-      - name: Simpan log run
+      # Berguna kalau loop-nya gagal diam-diam.
+      - name: Simpan log run (200 baris terakhir)
         if: always()
         continue-on-error: true
         env:
@@ -71,13 +77,34 @@ jobs:
           BRANCH: auto-pr-debug
         run: |
           set -e
+          tail -n 200 runner.log > runner-tail.log 2>/dev/null || echo "(log kosong)" > runner-tail.log
           api() { gh api "$@"; }
           SHA="$(api repos/${GITHUB_REPOSITORY}/git/ref/heads/main --jq '.object.sha')"
           api -X POST "repos/${GITHUB_REPOSITORY}/git/refs" -f ref="refs/heads/${BRANCH}" -f sha="$SHA" >/dev/null 2>&1 || true
           OLD="$(api "repos/${GITHUB_REPOSITORY}/contents/runner.log?ref=${BRANCH}" --jq '.sha' 2>/dev/null || true)"
           ARGS=(-X PUT "repos/${GITHUB_REPOSITORY}/contents/runner.log?ref=${BRANCH}"
                 -f message="log run ${GITHUB_RUN_ID}"
-                -f content="$(base64 -w0 runner.log)"
+                -f content="$(base64 -w0 runner-tail.log)"
                 -f branch="$BRANCH")
           [ -n "$OLD" ] && ARGS+=(-f sha="$OLD")
           api "${ARGS[@]}" --jq '.commit.sha'
+
+      # Nyambungin run berikutnya — ini yang bikin loop-nya 24/7.
+      - name: Sambungin run berikutnya (self-dispatch)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "🔁 Minta run baru biar loop langsung nyambung…"
+          code=$(curl -sS -o /tmp/dispatch.out -w "%{http_code}" \
+            -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/auto-pr.yml/dispatches" \
+            -d '{"ref":"main"}')
+          echo "HTTP $code"
+          cat /tmp/dispatch.out || true
+          if [ "$code" != "204" ]; then
+            echo "⚠️ Self-dispatch gagal (HTTP $code) — watchdog & cron tetap jadi cadangan."
+          fi
