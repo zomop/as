@@ -29,6 +29,16 @@ const { startAutoPr, cfg } = require('./auto-pr.js');
 const STATUS_URL = String(process.env.AUTO_PR_STATUS_URL || '').trim();
 const STATUS_KEY = String(process.env.AUTO_PR_STATUS_KEY || '').trim();
 const MIN_GAP_MS = 2500;
+
+// Heartbeat: kirim ulang status ke bot tiap X detik WALAU TIDAK ADA progress baru,
+// supaya pesan staff log-nya kelihatan hidup (durasi jalan, timestamp ke-refresh).
+// Default 15 detik. Jangan terlalu cepat — Discord membatasi edit pesan yang sama
+// (sekitar 5 request / 5 detik per channel); di bawah 5 detik berisiko 429.
+const RAW_HB = process.env.AUTO_PR_HEARTBEAT_SEC;
+const HEARTBEAT_SEC = RAW_HB === undefined || RAW_HB === '' ? 15 : Number(RAW_HB);
+const HEARTBEAT_MS =
+  Number.isFinite(HEARTBEAT_SEC) && HEARTBEAT_SEC > 0 ? Math.max(2, HEARTBEAT_SEC) * 1000 : 0;
+let heartbeatTimer = null;
 const RUN_ID = process.env.GITHUB_RUN_ID || `local-${Date.now()}`;
 const REPO = cfg.repo || 'zomop/as';
 
@@ -154,6 +164,23 @@ async function post(payload) {
   return false;
 }
 
+// ---------- heartbeat (refresh pesan walau nggak ada progress) ----------
+
+function startHeartbeat() {
+  if (HEARTBEAT_MS <= 0) return;
+  heartbeatTimer = setInterval(() => {
+    state.updatedAt = Date.now();
+    lastSignature = ''; // paksa kirim, biar durasi/timestamp di pesan ke-refresh
+    report();
+  }, HEARTBEAT_MS);
+  log(`heartbeat: tiap ${Math.round(HEARTBEAT_MS / 1000)} detik`);
+}
+
+function stopHeartbeat() {
+  if (heartbeatTimer) clearInterval(heartbeatTimer);
+  heartbeatTimer = null;
+}
+
 // ---------- mapping event → tampilan ----------
 
 function onProgress(event = {}) {
@@ -205,7 +232,9 @@ function onProgress(event = {}) {
 
     case 'sleep':
       state.event = 'sleep';
-      state.status = `⏳ Batas ${event.maxPerHour} PR/jam — tunggu ${event.seconds}s`;
+      state.status = event.gap
+        ? `⏳ **Jeda antar PR** — PR berikutnya ±${Math.max(1, Math.round(event.seconds / 60))} menit lagi`
+        : `⏳ Batas ${event.maxPerHour} PR/jam — tunggu ${event.seconds}s`;
       state.color = 0xfee75c;
       break;
 
@@ -228,6 +257,7 @@ let stopping = false;
 function shutdown(reason) {
   if (stopping) return;
   stopping = true;
+  stopHeartbeat();
   state.event = 'shift-end';
   state.status = `⏸ **Shift selesai** (${reason}) — nyambung otomatis ke run berikutnya.`;
   state.color = 0xfee75c;
@@ -256,7 +286,9 @@ process.on('SIGINT', () => shutdown('SIGINT'));
 
   log(`mulai run ${RUN_ID} → ${REPO} (lapor: ${STATUS_URL ? 'aktif' : 'mati'})`);
   await cleanupStaleBranches();
+  startHeartbeat();
   await startAutoPr({ onProgress });
+  stopHeartbeat();
   await chain; // pastikan laporan terakhir sudah terkirim
   log('selesai');
   process.exit(0);
