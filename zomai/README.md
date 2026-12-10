@@ -73,6 +73,28 @@ MERGE=0 bash apply-remote.sh  # buka PR saja
 Cocok dipakai dari sesi Agent yang dibuka di repo `zomop/Zomai`, atau dari
 komputer yang cuma punya akses baca ke `zomop/as`.
 
+### Wajib: `.vercelignore` repo Zomai
+
+`.vercelignore` Zomai aslinya mengecualikan `src/`, padahal
+`api/auto-pr-status.js` meng-`require` modul dari `src/utils/`. Akibatnya
+function-nya **HTTP 500 `FUNCTION_INVOCATION_FAILED`** dan pesan staff log
+nggak pernah muncul. Pastikan isinya:
+
+```
+src/*
+!src/utils
+src/utils/*
+!src/utils/auto-pr-staff-log.js
+data/
+Dockerfile
+railway.toml
+render.yaml
+.env
+```
+
+`deploy-to-zomai.sh` dan `apply-remote.sh` sudah menambal ini otomatis
+(idempoten), jadi cukup jalankan salah satunya lagi kalau lama-lama berubah.
+
 ### Izin yang wajib dibuka sekali (repo `zomop/as`)
 
 **`zomop/as` → Settings → Actions → General → Workflow permissions** →
