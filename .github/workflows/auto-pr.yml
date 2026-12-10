@@ -61,15 +61,22 @@ jobs:
           set -o pipefail
           node auto-pr-runner.js 2>&1 | tee runner.log
 
-      # SEMENTARA — log run disimpen ke branch auto-pr-debug supaya bisa dibaca.
+      # SEMENTARA — log run disimpen ke branch auto-pr-debug (branch ini cuma
+      # buat diagnosa; hapus lagi setelah loop-nya stabil).
       - name: Simpan log run
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: auto-pr-debug
         run: |
-          git config user.name "auto-pr-debug"
-          git config user.email "auto-pr-debug@users.noreply.github.com"
-          git checkout --quiet --orphan auto-pr-debug
-          git rm -rf --cached . >/dev/null 2>&1 || true
-          echo "${{ github.run_id }} $(date -u +%FT%TZ)" > RUN_ID.txt
-          git add RUN_ID.txt runner.log
-          git commit -q -m "debug run ${{ github.run_id }}"
-          git push -q --force origin auto-pr-debug
+          set -e
+          api() { gh api "$@"; }
+          SHA="$(api repos/${GITHUB_REPOSITORY}/git/ref/heads/main --jq '.object.sha')"
+          api -X POST "repos/${GITHUB_REPOSITORY}/git/refs" -f ref="refs/heads/${BRANCH}" -f sha="$SHA" >/dev/null 2>&1 || true
+          OLD="$(api "repos/${GITHUB_REPOSITORY}/contents/runner.log?ref=${BRANCH}" --jq '.sha' 2>/dev/null || true)"
+          ARGS=(-X PUT "repos/${GITHUB_REPOSITORY}/contents/runner.log?ref=${BRANCH}"
+                -f message="log run ${GITHUB_RUN_ID}"
+                -f content="$(base64 -w0 runner.log)"
+                -f branch="$BRANCH")
+          [ -n "$OLD" ] && ARGS+=(-f sha="$OLD")
+          api "${ARGS[@]}" --jq '.commit.sha'
